@@ -1889,7 +1889,7 @@ async function nuvemInit(){let cfg;
  try{await fb.getRedirectResult(NUVEM.auth)}catch(e){authErr(e)}
  fb.onAuthStateChanged(NUVEM.auth,u=>entrou(u).catch(e=>{console.error(e);toast('Falha ao carregar seus dados. Verifique a conexão.')}));
  return true}
-async function ehProf(u){if(!(u&&NUVEM.cfg&&u.emailVerified&&u.email&&NUVEM.cfg.professora))return false;return (await sha('prof:'+u.email.trim().toLowerCase()))===String(NUVEM.cfg.professora).toLowerCase()}
+async function ehProf(u){if(!(u&&NUVEM.cfg&&u.email&&NUVEM.cfg.professora))return false;return (await sha('prof:'+u.email.trim().toLowerCase()))===String(NUVEM.cfg.professora).toLowerCase()}
 async function entrou(u){const fb=NUVEM.fb;NUVEM.unsubs.forEach(f=>f());NUVEM.unsubs=[];NUVEM.ready=false;NUVEM.user=u;
  if(!u){$('m-auth').classList.add('on');return}
  $('m-auth').classList.remove('on');
@@ -1900,6 +1900,8 @@ async function entrou(u){const fb=NUVEM.fb;NUVEM.unsubs.forEach(f=>f());NUVEM.un
  if(!S.nome)S.nome=(NUVEM.nomeNovo||u.displayName||'').trim().slice(0,60);NUVEM.nomeNovo='';
  if(S.nome)S.mat=usuario(S.nome);
  S.prof=await ehProf(u);
+ if(S.prof){S.mat=MAT_PROF;if(!S.nome)S.nome='Milena Baldasse';
+  if(!u.emailVerified){try{await NUVEM.fb.sendEmailVerification(u)}catch(e){}toast('Professora reconhecida. Confirme o e-mail pelo link enviado para liberar a turma no painel.')}else toast('Modo professora ativado')}
  NUVEM.ready=true;save();aplicaTema();
  NUVEM.unsubs.push(fb.onSnapshot(fb.doc(NUVEM.db,'config','turma'),d=>{NUVEM.lib=(d.exists()&&d.data().liberadas)||[];reRender()},()=>{}));
  NUVEM.unsubs.push(fb.onSnapshot(fb.query(fb.collection(NUVEM.db,'ranking'),fb.orderBy('x','desc'),fb.limit(200)),q=>{NUVEM.rank=q.docs.map(d=>({id:d.id,...d.data()}));if(location.hash==='#jogo'&&!G)renderJogo()},()=>{}));
