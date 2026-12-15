@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function prof() {
+      return logado() && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == 'EMAIL_DA_PROFESSORA';
+    }
+    // Progresso de cada aluno: só o próprio aluno e a professora leem; só o aluno grava.
+    match /alunos/{uid} {
+      allow read: if logado() && (request.auth.uid == uid || prof());
+      allow create, update: if logado() && request.auth.uid == uid && request.resource.size() < 200000;
+      allow delete: if logado() && (request.auth.uid == uid || prof());
+    }
+    // Ranking: todos os alunos logados leem; cada um grava só o seu (nome curto e pontos).
+    match /ranking/{uid} {
+      allow read: if logado();
+      allow create, update: if logado() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['n', 'x'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 40
+        && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 10000;
+      allow delete: if logado() && (request.auth.uid == uid || prof());
+    }
+    // Aulas liberadas para a turma: todos leem; só a professora altera.
+    match /config/{doc} {
+      allow read: if logado();
+      allow write: if prof();
+    }
+  }
+}
