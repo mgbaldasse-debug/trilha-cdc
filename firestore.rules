@@ -9,7 +9,7 @@ service cloud.firestore {
     // Progresso de cada aluno: só o próprio aluno e a professora leem; só o aluno grava.
     match /alunos/{uid} {
       allow read: if logado() && (request.auth.uid == uid || prof());
-      allow create, update: if logado() && request.auth.uid == uid && request.resource.size() < 200000;
+      allow create, update: if logado() && request.auth.uid == uid;
       allow delete: if logado() && (request.auth.uid == uid || prof());
     }
     // Ranking: todos os alunos logados leem; cada um grava só o seu (nome curto e pontos).
