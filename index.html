@@ -375,7 +375,7 @@ body.in-aula .nav{display:none}
 .ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:10px}.gbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;width:100%}
 .esq{display:block;margin:10px auto 0}.priv{margin-top:10px;font-size:13px}.priv summary{font-weight:800;cursor:pointer;color:var(--c)}.priv p{margin:6px 0}
 #m-auth form{max-height:92vh;overflow:auto}
-.libs{display:grid;gap:6px;margin:8px 16px 0}.libsw{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:8px 12px;font-size:14px}.libsw span{flex:1;font-weight:700}.libsw small{color:var(--soft)}.libsw input{width:22px;height:22px}
+.libs{display:grid;gap:6px;margin:8px 16px 0}.libsw{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:8px 12px;font-size:14px}.libsw span{flex:1;font-weight:700}.libsw small{color:var(--soft)}.libsw input{width:22px;height:22px}.libsw.vid{flex-wrap:wrap}.libsw.vid span{flex-basis:100%}.libsw.vid input{width:100%;height:auto;padding:8px 10px;border:1px solid var(--line,#ccd);border-radius:8px;background:var(--bg,#fff);color:inherit;font:inherit}.vcard{margin:4px 0 14px}.vfr{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:8px 0}.vfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vlink{display:inline-block;font-weight:700;color:var(--acc,#1d5bd8)}
 body{padding-bottom:env(safe-area-inset-bottom)}
 /* ===== Estudo ===== */
 .sendbtn{display:flex;align-items:center;justify-content:center;text-decoration:none}#v-estudo>.sendbtn{margin:12px 16px 0}#v-estudo>details.alt{margin:16px}
@@ -1367,7 +1367,7 @@ $('a-back').onclick=()=>go('inicio');
 
 function resumo(n){const c=C[n],s=st(n);
  let hi=0;const IC=["🛒","🛍️","🏷️","🧾","💳","📦","⚖️","🎯"];
- return c.resumo.map(b=>{
+ return videoCard(n)+c.resumo.map(b=>{
   if(b.h)return `<h3 class="hh"><span class="hic">${IC[(hi++)%IC.length]}</span>${b.h}</h3>`;
   if(b.p)return `<p>${b.p}</p>`;
   if(b.l)return `<ul>${b.l.map(i=>`<li>${i}</li>`).join('')}</ul>`;
@@ -1804,7 +1804,7 @@ function renderEstudo(sub){document.documentElement.style.setProperty('--c','#0d
   ${indiceTurma(al)}
   <h3 class="esec">Códigos das aulas</h3><p class="mini">Digite o código mestre para exibir os códigos de liberação.</p>
   <form id="p-cofre" class="rowf"><input id="p-mestre" placeholder="Código mestre" autocomplete="off"><button class="done-btn" type="submit">Ver códigos</button></form><div id="p-codes"></div>
-  <h3 class="esec">Liberar para toda a turma</h3>${NUVEM.on?`<p class="mini">Ligue uma aula para abri-la para todos os alunos na hora. Os códigos continuam valendo para quem quiser liberar antes.</p><div class="libs">${AULAS.map(a=>`<label class="libsw"><input type="checkbox" data-lib="${a.n}"${NUVEM.lib.includes(a.n)?' checked':''}><span>${a.prova?a.t:'Aula '+a.n+' · '+a.t}</span><small>${a.d}</small></label>`).join('')}</div>`:'<p class="mini">Hoje cada aluno libera a aula no próprio aparelho com o código. Para abrir uma aula para todos de uma vez, sem código, peça a liberação geral e a página é republicada.</p>'}`;return}
+  <h3 class="esec">Liberar para toda a turma</h3>${NUVEM.on?`<p class="mini">Ligue uma aula para abri-la para todos os alunos na hora. Os códigos continuam valendo para quem quiser liberar antes.</p><div class="libs">${AULAS.map(a=>`<label class="libsw"><input type="checkbox" data-lib="${a.n}"${NUVEM.lib.includes(a.n)?' checked':''}><span>${a.prova?a.t:'Aula '+a.n+' · '+a.t}</span><small>${a.d}</small></label>`).join('')}</div><h3 class="esec">Videoaulas (YouTube)</h3><p class="mini">Cole o link do vídeo de cada aula e toque fora do campo para salvar. O vídeo aparece no topo do resumo da aula. Deixe vazio para retirar.</p><div class="libs">${AULAS.filter(a=>!a.prova).map(a=>`<label class="libsw vid"><span>Aula ${a.n} · ${a.t}</span><input type="url" inputmode="url" placeholder="https://youtu.be/..." data-vid="${a.n}" value="${esc((NUVEM.videos||{})[a.n]||'')}"></label>`).join('')}</div>`:'<p class="mini">Hoje cada aluno libera a aula no próprio aparelho com o código. Para abrir uma aula para todos de uma vez, sem código, peça a liberação geral e a página é republicada.</p>'}`;return}
 }
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function indiceTurma(al){const Q={};al.forEach(s=>Object.entries(s.q||{}).forEach(([k,v])=>{if(!C[k.split(':')[0]]||!C[k.split(':')[0]].quiz[+k.split(':')[1]])return;const t=Q[k]=Q[k]||[0,0];t[0]+=v[0];t[1]+=v[1]}));
@@ -1873,7 +1873,7 @@ $('v-estudo').addEventListener('click',async e=>{const t=e.target;
  if(b.id==='p-tsv'){const al=Object.values(S.turma||{});const lin=[['Usuário','Nome completo','Pontos'].concat(AULAS.map(a=>a.prova?'N'+(a.n/5):'Aula '+a.n),['Erros','Data']).join('\t')].concat(al.map(s=>[s.m||'',s.n,s.x].concat(AULAS.map(a=>s.a[a.n]?s.a[a.n][1]:''),[s.e,s.d]).join('\t')));
   try{await navigator.clipboard.writeText(lin.join('\n'));toast('Tabela copiada')}catch(er){toast('Não foi possível copiar')}return}
 });
-$('v-estudo').addEventListener('change',e=>{if(e.target.dataset.lib){liberarGeral(+e.target.dataset.lib,e.target.checked);return}if(e.target.id==='e-treino'){EST.treino=e.target.checked;document.querySelector('.leis').classList.toggle('treino',EST.treino)}});
+$('v-estudo').addEventListener('change',e=>{if(e.target.dataset.vid){salvaVideo(+e.target.dataset.vid,e.target.value);return}if(e.target.dataset.lib){liberarGeral(+e.target.dataset.lib,e.target.checked);return}if(e.target.id==='e-treino'){EST.treino=e.target.checked;document.querySelector('.leis').classList.toggle('treino',EST.treino)}});
 $('v-estudo').addEventListener('submit',async e=>{if(e.target.id!=='p-cofre')return;e.preventDefault();const v=$('p-mestre').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(await sha(v)!==CODES.prof){$('p-codes').innerHTML='<p class="mini">Código mestre incorreto.</p>';return}
  const c=await abreCofre(v);if(!c)return;$('p-codes').innerHTML=`<div class="tbl"><table><tbody>${AULAS.map(a=>`<tr><td>${a.prova?a.t:'Aula '+a.n+' · '+a.d}</td><td><b>${c[a.n]}</b></td></tr>`).join('')}</tbody></table></div>`});
@@ -1903,7 +1903,7 @@ async function entrou(u){const fb=NUVEM.fb;NUVEM.unsubs.forEach(f=>f());NUVEM.un
  if(S.prof){S.mat=MAT_PROF;if(!S.nome)S.nome='Milena Baldasse';
   if(!u.emailVerified){try{await NUVEM.fb.sendEmailVerification(u)}catch(e){}toast('Professora reconhecida. Confirme o e-mail pelo link enviado para liberar a turma no painel.')}else toast('Modo professora ativado')}
  NUVEM.ready=true;save();aplicaTema();
- NUVEM.unsubs.push(fb.onSnapshot(fb.doc(NUVEM.db,'config','turma'),d=>{NUVEM.lib=(d.exists()&&d.data().liberadas)||[];reRender()},()=>{}));
+ NUVEM.unsubs.push(fb.onSnapshot(fb.doc(NUVEM.db,'config','turma'),d=>{NUVEM.lib=(d.exists()&&d.data().liberadas)||[];NUVEM.videos=(d.exists()&&d.data().videos)||{};reRender()},()=>{}));
  NUVEM.unsubs.push(fb.onSnapshot(fb.query(fb.collection(NUVEM.db,'ranking'),fb.orderBy('x','desc'),fb.limit(200)),q=>{NUVEM.rank=q.docs.map(d=>({id:d.id,...d.data()}));if(location.hash==='#jogo'&&!G)renderJogo()},()=>{}));
  if(S.prof)NUVEM.unsubs.push(fb.onSnapshot(fb.collection(NUVEM.db,'alunos'),q=>{const T={};q.docs.forEach(d=>{const v=d.data(),s=v.s||{};if(d.id===u.uid)return;const a={};AULAS.forEach(x=>{const z=(s.a||{})[x.n];if(z&&(z.lido||z.best))a[x.n]=[z.lido?1:0,Math.round((z.best||0)*100)]});
    T[d.id]={n:v.nome||s.nome||'',m:v.usuario||s.mat||'',x:v.xp||0,a,e:Object.keys(s.err||{}).length,d:v.dia||'',q:s.qs||{},email:v.email||''}});NUVEM.turma=T;if(location.hash==='#estudo/prof')renderEstudo('prof')},()=>{}));
@@ -1914,8 +1914,19 @@ function nuvemPush(){if(!nuvemPronta())return;clearTimeout(NUVEM.t);NUVEM.t=setT
  const s=Object.assign({},S);delete s.turma;const xp=xpTotal();
  try{await fb.setDoc(fb.doc(NUVEM.db,'alunos',u.uid),{s,nome:S.nome||'',usuario:S.mat||'',email:u.email||'',xp,dia:hoje(),atualizado:fb.serverTimestamp()});
   if(!S.prof)await fb.setDoc(fb.doc(NUVEM.db,'ranking',u.uid),{n:nomeCurto(S.nome||'Aluno'),x:xp})}catch(e){console.error(e)}},1200)}
+function ytId(u){try{const x=new URL(u);const h=x.hostname.replace(/^www\.|^m\./,'');
+ if(h==='youtu.be')return x.pathname.slice(1).split('/')[0]||null;
+ if(h==='youtube.com'||h==='youtube-nocookie.com'){if(x.searchParams.get('v'))return x.searchParams.get('v');const m=x.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{6,})/);return m?m[1]:null}
+ return null}catch(e){return null}}
+function ytOk(u){try{const h=new URL(u).hostname.replace(/^www\.|^m\./,'');return /^https:$/.test(new URL(u).protocol)&&(h==='youtu.be'||h==='youtube.com')}catch(e){return false}}
+function videoCard(n){const u=(NUVEM.videos||{})[n];if(!u||!ytOk(u))return '';const id=ytId(u);const t=(new URL(u)).searchParams.get('t');
+ const ifr=id&&/^[\w-]{6,20}$/.test(id)?`<div class="vfr"><iframe src="https://www.youtube-nocookie.com/embed/${id}${t?'?start='+parseInt(t):''}" title="Videoaula da aula ${n}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:'';
+ return `<section class="vcard"><h3 class="hh"><span class="hic">▶️</span>Videoaula</h3>${ifr}<a class="vlink" href="${esc(u)}" target="_blank" rel="noopener">Abrir no YouTube</a></section>`}
+async function salvaVideo(n,u){const fb=NUVEM.fb;u=(u||'').trim();if(u&&!ytOk(u)){toast('Cole um link do YouTube (youtube.com ou youtu.be)');return false}
+ const v={...(NUVEM.videos||{})};if(u)v[n]=u;else delete v[n];
+ try{await fb.setDoc(fb.doc(NUVEM.db,'config','turma'),{videos:v},{mergeFields:['videos']});toast(u?'Vídeo salvo na aula '+n:'Vídeo removido da aula '+n);return true}catch(e){toast('Não foi possível salvar o vídeo');return false}}
 async function liberarGeral(n,on){const fb=NUVEM.fb;const l=new Set(NUVEM.lib);on?l.add(n):l.delete(n);
- try{await fb.setDoc(fb.doc(NUVEM.db,'config','turma'),{liberadas:[...l].sort((a,b)=>a-b)});toast(on?'Aula liberada para a turma':'Aula bloqueada para a turma')}catch(e){toast('Não foi possível salvar a liberação')}}
+ try{await fb.setDoc(fb.doc(NUVEM.db,'config','turma'),{liberadas:[...l].sort((a,b)=>a-b)},{mergeFields:['liberadas']});toast(on?'Aula liberada para a turma':'Aula bloqueada para a turma')}catch(e){toast('Não foi possível salvar a liberação')}}
 async function excluirDados(){const fb=NUVEM.fb,u=NUVEM.user;if(!u)return;
  try{await fb.deleteDoc(fb.doc(NUVEM.db,'ranking',u.uid));await fb.deleteDoc(fb.doc(NUVEM.db,'alunos',u.uid))}catch(e){toast('Não foi possível excluir agora');return}
  NUVEM.ready=false;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,{a:{},lib:[]});try{localStorage.removeItem(KEY)}catch(e){}
