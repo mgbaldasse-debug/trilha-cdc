@@ -318,7 +318,7 @@ body.in-aula .nav{display:none}
 .awn::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:7px;background:radial-gradient(circle at 50% 0,#fff 4.5px,transparent 5px) 0 0/18px 7px}
 .node.prova .awn{background:repeating-linear-gradient(90deg,#f5b400 0 9px,#141a2b 9px 18px)}
 .node.lock .awn{filter:grayscale(1);opacity:.6}
-.bunt{display:block;width:100%;height:24px;margin-top:-2px}
+.bunt{display:block;width:calc(100% - 32px);height:22px;margin:8px 16px 0;border-radius:11px}
 .dica{display:flex;align-items:center;gap:8px;margin:14px 16px 0;width:calc(100% - 32px);background:linear-gradient(90deg,#fff3e6,#ffe3c4);border-radius:22px;padding:8px 12px;text-align:left;box-shadow:0 4px 0 #ffcfa0}
 .dica .dm{width:62px;height:62px;flex:none;animation:bob 2s ease-in-out infinite}.dica .dm svg{width:100%;height:100%}
 .dica .fala{order:2;box-shadow:none;font-size:14px}
@@ -1333,7 +1333,7 @@ function renderHome(){
    <span class="tx">${here?'<span class="here">Você está aqui</span>':''}<small>${a.prova?'Avaliação':'Aula '+a.n} · ${a.d}</small><strong>${a.t}</strong>
    ${ok?`<span class="stars" aria-label="${s} de 3 estrelas">${starStr(s)}</span>`:'<span class="soon">Bloqueada · toque para usar o código</span>'}</span></button></li>`}).join('')}</ol></section>`}).join('');
 }
-function bunting(){const c=['#ff7a59','#f5b400','#15955a','#1d5bd8','#ff9ec7','#7a3ec8'];let f='';for(let i=0;i<14;i++)f+=`<path d="M${i*30+2} 4l13 18 13-18z" fill="${c[i%c.length]}"/>`;return `<svg class="bunt" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4q210 10 420 0" stroke="#5b6378" stroke-width="1.5" fill="none"/>${f}</svg>`}
+function bunting(){const ic=['<path d="M-6 -3h12l-1.5 10h-9z M-3 -3v-2a3 3 0 0 1 6 0v2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>','<path d="M0 -7v14M-6 -4h12M-6 -4l-3 6h6zM6 -4l-3 6h6z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>','<path d="M-6 -6h7l6 6-7 7-6-6z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-3" cy="-3" r="1.3" fill="#fff"/>','<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Georgia,serif">§</text>'];let f='';for(let i=0;i<12;i++)f+=`<g transform="translate(${i*36+18} 13)">${ic[i%ic.length]}</g>`;return `<svg class="bunt" viewBox="0 0 432 26" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="432" height="26" fill="var(--c)"/><rect width="432" height="26" fill="#000" opacity=".12"/><g opacity=".55">${f}</g></svg>`}
 setTimeout(()=>{$('h-masc').innerHTML=mascote},0);$('h-dica').addEventListener('click',()=>{const f=$('h-fala');f.textContent=FALAS[Math.floor(Math.random()*FALAS.length)];f.classList.remove('pop2');void f.offsetWidth;f.classList.add('pop2')});
 function temaAtual(){return S.tema||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 function aplicaTema(){const d=temaAtual();document.documentElement.dataset.theme=d;$('h-tema').innerHTML=d==='dark'?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5b400"/><g stroke="#f5b400" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span>Claro</span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#fff"/></svg><span>Escuro</span>'}
