@@ -1924,9 +1924,9 @@ function videoCard(n){const u=(NUVEM.videos||{})[n];if(!u||!ytOk(u))return '';co
  return `<section class="vcard"><h3 class="hh"><span class="hic">▶️</span>Videoaula</h3>${ifr}<a class="vlink" href="${esc(u)}" target="_blank" rel="noopener">Abrir no YouTube</a></section>`}
 async function salvaVideo(n,u){const fb=NUVEM.fb;u=(u||'').trim();if(u&&!ytOk(u)){toast('Cole um link do YouTube (youtube.com ou youtu.be)');return false}
  const v={...(NUVEM.videos||{})};if(u)v[n]=u;else delete v[n];
- try{await fb.setDoc(fb.doc(NUVEM.db,'config','turma'),{videos:v},{mergeFields:['videos']});toast(u?'Vídeo salvo na aula '+n:'Vídeo removido da aula '+n);return true}catch(e){toast('Não foi possível salvar o vídeo');return false}}
+ try{await fb.setDoc(fb.doc(NUVEM.db,'config','turma'),{videos:v},{mergeFields:['videos']});toast(u?'Vídeo salvo na aula '+n:'Vídeo removido da aula '+n);return true}catch(e){console.error(e);toast('Não foi possível salvar o vídeo ('+((e&&e.code)||'erro')+')');return false}}
 async function liberarGeral(n,on){const fb=NUVEM.fb;const l=new Set(NUVEM.lib);on?l.add(n):l.delete(n);
- try{await fb.setDoc(fb.doc(NUVEM.db,'config','turma'),{liberadas:[...l].sort((a,b)=>a-b)},{mergeFields:['liberadas']});toast(on?'Aula liberada para a turma':'Aula bloqueada para a turma')}catch(e){toast('Não foi possível salvar a liberação')}}
+ try{await fb.setDoc(fb.doc(NUVEM.db,'config','turma'),{liberadas:[...l].sort((a,b)=>a-b)},{mergeFields:['liberadas']});toast(on?'Aula liberada para a turma':'Aula bloqueada para a turma')}catch(e){console.error(e);toast(e&&e.code==='permission-denied'?(NUVEM.user&&!NUVEM.user.emailVerified?'Confirme seu e-mail (link enviado) ou entre com o Google para liberar aulas':'Sem permissão: confira se as regras do Firestore foram publicadas'):'Não foi possível salvar a liberação ('+((e&&e.code)||'erro')+')')}}
 async function excluirDados(){const fb=NUVEM.fb,u=NUVEM.user;if(!u)return;
  try{await fb.deleteDoc(fb.doc(NUVEM.db,'ranking',u.uid));await fb.deleteDoc(fb.doc(NUVEM.db,'alunos',u.uid))}catch(e){toast('Não foi possível excluir agora');return}
  NUVEM.ready=false;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,{a:{},lib:[]});try{localStorage.removeItem(KEY)}catch(e){}
