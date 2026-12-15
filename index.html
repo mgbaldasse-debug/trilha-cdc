@@ -453,7 +453,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   <div class="hero">
     <div class="top">
       <small>Direito do Consumidor · UNEMAT · 2026.2</small>
-      <span class="tops"><button type="button" class="tema" id="h-tema" aria-label="Alternar tema claro e escuro"></button><span class="lvl" id="h-lvlbtn" role="link" tabindex="0"><b id="h-lvl">1</b><span id="h-lvlname">Nível 1</span></span></span>
+      <span class="tops"><button type="button" class="tema" id="h-sair" hidden aria-label="Sair da conta"><svg viewBox="0 0 24 24" width="16" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sair</span></button><button type="button" class="tema" id="h-tema" aria-label="Alternar tema claro e escuro"></button><span class="lvl" id="h-lvlbtn" role="link" tabindex="0"><b id="h-lvl">1</b><span id="h-lvlname">Nível 1</span></span></span>
     </div>
     <h1>Trilha do CDC</h1>
     <div class="hi"><button type="button" class="avbtn" id="h-av" aria-label="Trocar avatar"></button><p>Olá, <button class="nome" id="h-nome" type="button">estudante</button>. Acompanhe as aulas, resolva as questões e avance na disciplina.</p></div>
@@ -1337,6 +1337,7 @@ function bunting(){const c=['#ff7a59','#f5b400','#15955a','#1d5bd8','#ff9ec7','#
 setTimeout(()=>{$('h-masc').innerHTML=mascote},0);$('h-dica').addEventListener('click',()=>{const f=$('h-fala');f.textContent=FALAS[Math.floor(Math.random()*FALAS.length)];f.classList.remove('pop2');void f.offsetWidth;f.classList.add('pop2')});
 function temaAtual(){return S.tema||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 function aplicaTema(){const d=temaAtual();document.documentElement.dataset.theme=d;$('h-tema').innerHTML=d==='dark'?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5b400"/><g stroke="#f5b400" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span>Claro</span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#fff"/></svg><span>Escuro</span>'}
+$('h-sair').addEventListener('click',()=>{const b=$('h-sair');if(!b.dataset.ok){b.dataset.ok=1;b.querySelector('span').textContent='Confirmar';setTimeout(()=>{delete b.dataset.ok;b.querySelector('span').textContent='Sair'},3000);return}delete b.dataset.ok;b.querySelector('span').textContent='Sair';sair()});
 $('h-tema').addEventListener('click',()=>{S.tema=document.documentElement.dataset.theme==='dark'?'light':'dark';save();aplicaTema()});
 aplicaTema();
 $('h-trail').addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return;
@@ -1750,7 +1751,7 @@ function renderEstudo(sub){document.documentElement.style.setProperty('--c','#0d
    ${T('lei','lei','Lei seca',nl+' dispositivos','#1d5bd8')}${T('q','questoes','Banco de questões',nq+' questões','#ec7410')}
    ${T('jur','juris','Súmulas e julgados',nj+' cartões','#7a3ec8')}${T('err','erros','Caderno de erros',ne?ne+' para revisar':'Nenhum erro salvo','#d93a3a')}
    ${T('caso','casos','Casos práticos',nc+' de '+CASOS.length+' liberados','#15955a')}${T('ag','agenda','Calendário','Aulas e avaliações','#0d7680')}
-   ${NUVEM.on?'':T('env','enviar','Enviar progresso','Código para a professora','#5b6378')+T('err','salvar','Salvar progresso','Código de recuperação','#1d5bd8')}${S.mat?`<p class="mini" style="grid-column:1/-1;margin:0">Conectado como ${esc(S.nome)}${NUVEM.user?' · '+esc(NUVEM.user.email||''):' · usuário '+esc(S.mat)}. <button type="button" class="lnk" id="e-login">Alterar nome</button>${NUVEM.user?' · <button type="button" class="lnk" id="e-sair">Sair</button> · <button type="button" class="lnk" id="e-excl">Excluir meus dados</button>':''}</p>`:''}${S.prof?T('prof','prof','Painel da professora','Turma e códigos','#141a2b'):''}
+   ${NUVEM.on?'':T('env','enviar','Enviar progresso','Código para a professora','#5b6378')+T('err','salvar','Salvar progresso','Código de recuperação','#1d5bd8')}${S.mat?`<p class="mini" style="grid-column:1/-1;margin:0">Conectado como ${esc(S.nome)}${NUVEM.user?' · '+esc(NUVEM.user.email||''):' · usuário '+esc(S.mat)}. <button type="button" class="lnk" id="e-login">Alterar nome</button>${NUVEM.user?' · <button type="button" class="lnk" id="e-logout">Sair da conta</button> · <button type="button" class="lnk" id="e-excl">Excluir meus dados</button>':''}</p>`:''}${S.prof?T('prof','prof','Painel da professora','Turma e códigos','#141a2b'):''}
    </div>`;return}
  if(sub==='lei'){if(!ab.length){V.innerHTML=head('Lei seca','Dispositivos do CDC')+vazio;return}
   const n=ab.includes(EST.au)?EST.au:ab[0];EST.au=n;
@@ -1855,7 +1856,7 @@ $('v-estudo').addEventListener('click',async e=>{const t=e.target;
  const co=t.closest('.co');if(co&&!co.disabled)return casoAns(co);
  const cb=t.closest('[data-caso]');if(cb){if(cb.classList.contains('lk'))return askCode(AULAS[CASOS[+cb.dataset.caso].au-1]);EST.caso={i:+cb.dataset.caso,p:0,ok:0};return casoShow()}
  const b=t.closest('button');if(!b)return;
- if(b.id==='e-cod')return askCode();if(b.id==='e-login')return askName();if(b.id==='e-sair')return sair();
+ if(b.id==='e-cod')return askCode();if(b.id==='e-login')return askName();if(b.id==='e-logout')return sair();
  if(b.id==='e-excl'){if(b.dataset.ok){return excluirDados()}b.dataset.ok=1;b.textContent='Toque de novo para confirmar a exclusão';return}
  if(b.id==='e-q10')return eStart(shuffle(filtraQ()).slice(0,10),'banco');
  if(b.id==='e-next'){EST.eq.i++;return EST.eq.i<EST.eq.l.length?eShow():eEnd()}
@@ -1891,6 +1892,7 @@ async function nuvemInit(){let cfg;
  return true}
 async function ehProf(u){if(!(u&&NUVEM.cfg&&u.email&&NUVEM.cfg.professora))return false;return (await sha('prof:'+u.email.trim().toLowerCase()))===String(NUVEM.cfg.professora).toLowerCase()}
 async function entrou(u){const fb=NUVEM.fb;NUVEM.unsubs.forEach(f=>f());NUVEM.unsubs=[];NUVEM.ready=false;NUVEM.user=u;
+ $('h-sair').hidden=!u;
  if(!u){$('m-auth').classList.add('on');return}
  $('m-auth').classList.remove('on');
  const ref=fb.doc(NUVEM.db,'alunos',u.uid);const snap=await fb.getDoc(ref);
