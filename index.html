@@ -323,6 +323,10 @@ body.in-aula .nav{display:none}
 .awn::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:7px;background:radial-gradient(circle at 50% 0,#fff 4.5px,transparent 5px) 0 0/18px 7px}
 .node.prova .awn{background:repeating-linear-gradient(90deg,#f5b400 0 9px,#141a2b 9px 18px)}
 .node.lock .awn{filter:grayscale(1);opacity:.6}
+.emobar{display:flex;gap:8px;flex-wrap:wrap}.emo{display:flex;align-items:center;gap:4px;min-height:0;padding:8px 12px;border-radius:99px;background:var(--panel);border:2px solid var(--line)!important;font-size:22px;line-height:1;transition:transform .15s}.emo b{font-size:13px;color:var(--soft)}.emo.on{border-color:var(--c)!important;background:color-mix(in srgb,var(--c) 16%,var(--bg));transform:scale(1.08)}.emo:active{transform:scale(1.25)}
+.emo.sm{font-size:16px;padding:4px 7px}.duelo-w{margin:8px 0}.duelo-w .duelo{margin:0}.duemo{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:6px 4px 0}.duemo .dele{font-size:13px;font-weight:700}.mini-emo{display:flex;gap:4px;margin-left:auto}
+.emofly{position:fixed;bottom:80px;font-size:40px;z-index:99;pointer-events:none;animation:emofly 2.6s ease-out forwards}.telao .emofly{position:absolute;bottom:20px;font-size:56px}@keyframes emofly{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-30px) scale(1.1)}100%{transform:translateY(-320px) scale(1);opacity:0}}
+.tl-emo{display:flex;gap:14px;flex-wrap:wrap;font-size:34px}.tl-emo span{display:flex;align-items:center;gap:6px;background:#1e2740;border-radius:99px;padding:6px 14px}.tl-emo b{font-size:20px;color:#ffcf3d}
 .mcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:calc(100% - 32px);margin:10px 16px 0;padding:12px 14px;border-radius:16px;text-align:left;background:var(--panel);border:2px solid var(--line)!important;color:var(--ink);font-size:14px}.mcard b{font-size:15px}.mcard span{color:var(--soft)}
 .mcard.live{border-color:#d93a3a!important;background:color-mix(in srgb,#d93a3a 12%,var(--bg))}.mcard.live b{color:#d93a3a}.mcard.pres{border-color:#15955a!important}.mcard.des{border-color:#c98d00!important;background:color-mix(in srgb,#f5b400 12%,var(--bg))}
 .mural{margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:var(--panel)}.mural header{display:flex;justify-content:space-between;align-items:center}.mural article{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.mural small,.aviso small{color:var(--soft);font-size:12px}.mural p,.aviso p{margin:2px 0 0;font-size:14px;white-space:pre-wrap}
@@ -1995,6 +1999,9 @@ $('v-estudo').addEventListener('submit',async e=>{if(e.target.id!=='p-cofre')ret
 
 /* ================= MAIS: mural, desafio, quiz ao vivo, chamada, duelos, equipes, sequência, relatório ================= */
 const MAIS={live:null,cham:null,mural:[],desafio:null,equipes:{},vu:[],q:null,liveResp:{},duelos:[],desRes:[],presentes:[],liveR:[]};
+const EMO=[['❤️','Amei'],['😂','Rindo'],['😮','Uau'],['😢','Chorando'],['🤯','Explodiu a mente'],['👏','Aplausos']];
+const emoBar=(cont,minha,attr)=>`<div class="emobar">${EMO.map(([e,t])=>`<button type="button" class="emo${minha===e?' on':''}" ${attr}="${e}" aria-label="${t}"><span>${e}</span>${cont&&cont[e]?`<b>${cont[e]}</b>`:''}</button>`).join('')}</div>`;
+function emoFloat(e,box){const el=document.createElement('span');el.className='emofly';el.textContent=e;el.style.left=(10+Math.random()*80)+'%';(box||document.body).appendChild(el);setTimeout(()=>el.remove(),2600)}
 function maisStop(){MAIS.vu.forEach(f=>{try{f()}catch(e){}});MAIS.vu=[]}
 const rid=()=>Math.random().toString(36).slice(2,10);
 const dBR=s=>{if(!s)return'';const p=String(s).split('-');return p.length===3?p[2]+'/'+p[1]:s};
@@ -2064,7 +2071,8 @@ function renderMais(sub,V,head){const fb=NUVEM.fb,db=NUVEM.db,u=NUVEM.user;
     if(!eu){st='Sua vez de responder';btn=`<button type="button" class="done-btn mini-btn" data-duelo="${d.id}">Responder</button>`}
     else if(!ele)st=`Você: ${eu.ac}/5 · aguardando ${esc(nome)}`;
     else{const ganhei=eu.ac>ele.ac||(eu.ac===ele.ac&&eu.t<ele.t),emp=eu.ac===ele.ac&&eu.t===ele.t;st=`${emp?'Empate':ganhei?'Vitória':'Derrota'} · você ${eu.ac}/5 (${tempo(eu.t)}) × ${ele.ac}/5 (${tempo(ele.t)})`}
-    return `<div class="duelo${eu&&ele?(eu.ac>ele.ac||(eu.ac===ele.ac&&eu.t<ele.t)?' win':' lose'):''}"><div><b>${souA?'Você desafiou':'Desafio de'} ${esc(nome)}</b><small>${st}</small></div>${btn}</div>`}).join('')};
+    const meuE=souA?d.ea:d.eb,deleE=souA?d.eb:d.ea;const emo=`<div class="duemo">${deleE?`<span class="dele">${esc(nome)} reagiu ${deleE}</span>`:''}<span class="mini-emo">${EMO.map(([e,t])=>`<button type="button" class="emo sm${meuE===e?' on':''}" data-demo="${e}" data-did="${d.id}" aria-label="${t}">${e}</button>`).join('')}</span></div>`;
+    return `<div class="duelo-w"><div class="duelo${eu&&ele?(eu.ac>ele.ac||(eu.ac===ele.ac&&eu.t<ele.t)?' win':' lose'):''}"><div><b>${souA?'Você desafiou':'Desafio de'} ${esc(nome)}</b><small>${st}</small></div>${btn}</div>${emo}</div>`}).join('')};
   const junta={a:[],b:[]};const atual=()=>{MAIS.duelos=junta.a.concat(junta.b);pinta()};
   MAIS.vu.push(fb.onSnapshot(fb.query(fb.collection(db,'duelos'),fb.where('a','==',u.uid)),q=>{junta.a=q.docs.map(d=>({id:d.id,...d.data()}));atual()},()=>{}));
   MAIS.vu.push(fb.onSnapshot(fb.query(fb.collection(db,'duelos'),fb.where('b','==',u.uid)),q=>{junta.b=q.docs.map(d=>({id:d.id,...d.data()}));atual()},()=>{}));
@@ -2077,7 +2085,8 @@ function renderMais(sub,V,head){const fb=NUVEM.fb,db=NUVEM.db,u=NUVEM.user;
   let corpo=`<p class="q">${q.q}</p><div class="${q.ce!==undefined?'ce':'opts'}">${op.map(([v,t])=>{let c='';if(L.fase==='resultado'){if(certa(q,+v))c=' right';else if(minha===+v)c=' wrong'}else if(minha===+v)c=' sel';return `<button type="button" class="opt lo${c}" data-v="${v}"${minha!==undefined||L.fase!=='aberta'?' disabled':''}>${t}</button>`}).join('')}</div>`;
   if(L.fase==='aberta')corpo+=minha!==undefined?'<p class="mini">Resposta enviada. Aguarde a professora mostrar o resultado.</p>':'';
   else{const ok=minha!==undefined&&certa(q,minha);corpo+=`<div class="fb ${ok?'ok':'no'}"><strong>${minha===undefined?'Você não respondeu.':ok?'Correto.':'Incorreto.'}</strong>${q.x}</div>`}
-  V.innerHTML=head('Quiz ao vivo',L.fase==='aberta'?'Responda agora':'Resultado')+`<div class="epane"><div class="q-top"><span class="tag">${q.f} · aula ${q.au}</span></div>${corpo}</div>`;return true}
+  V.innerHTML=head('Quiz ao vivo',L.fase==='aberta'?'Responda agora':'Resultado')+`<div class="epane"><div class="q-top"><span class="tag">${q.f} · aula ${q.au}</span></div>${corpo}<h3 class="esec">Reaja à pergunta</h3><p class="mini">Uma reação por pergunta. Todos veem no telão.</p><div id="m-emo">${emoBar({},(MAIS.emo||{})[L.id],'data-emo')}</div></div>`;
+  MAIS.vu.push(fb.onSnapshot(fb.collection(db,'live',L.id,'e'),s2=>{const c={};s2.docs.forEach(d=>{const e=d.data().e;c[e]=(c[e]||0)+1});const el=$('m-emo');if(el)el.innerHTML=emoBar(c,(MAIS.emo||{})[L.id],'data-emo')},()=>{}));return true}
 
  if(sub==='presenca'){const Ch=MAIS.cham,ja=Ch&&(S.pres||{})[Ch.id];
   V.innerHTML=head('Presença','Chamada da aula')+`<div class="epane">${!Ch||!Ch.aberta?'<p class="mini">Nenhuma chamada aberta agora.</p>':ja?`<p><b>Presença registrada</b> na aula de ${esc(Ch.dia||'')}.</p>`:`<p>Digite o código de 4 dígitos que a professora está mostrando em sala.</p><form class="rowf" id="m-presf"><input id="m-prescod" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"><button type="submit" class="done-btn">Registrar</button></form><p class="mini" id="m-presmsg"></p>`}
@@ -2093,8 +2102,11 @@ function renderMais(sub,V,head){const fb=NUVEM.fb,db=NUVEM.db,u=NUVEM.user;
   const q=qPorChave(L.k);const op=q.ce!==undefined?[[1,'Certo'],[0,'Errado']]:q.o.map((o,i)=>[i,o]);
   V.innerHTML=`<div class="telao"><div class="tl-top"><span>Quiz ao vivo · aula ${q.au}</span><span id="m-lvn">0 respostas</span><button type="button" class="ghost" id="m-lvfull">Tela cheia</button></div>
    <p class="tl-q">${q.q}</p><div class="tl-ops">${op.map(([v,t])=>`<div class="tl-op${L.fase==='resultado'&&certa(q,v)?' ok':''}" data-lvo="${v}"><span class="tl-l">${q.ce!==undefined?'':'ABCDE'[v]}</span><span class="tl-t">${t}</span><span class="tl-bar"><i></i></span><b class="tl-p"></b></div>`).join('')}</div>
-   ${L.fase==='resultado'?`<div class="tl-x">${q.x}</div>`:''}
+   ${L.fase==='resultado'?`<div class="tl-x">${q.x}</div>`:''}<div class="tl-emo" id="m-tlemo"></div>
    <div class="tl-btns">${L.fase==='aberta'?'<button type="button" class="done-btn" id="m-lvres">Mostrar resultado</button>':'<button type="button" class="done-btn" id="m-lvprox">Próxima pergunta</button>'}<button type="button" class="ghost" id="m-lvfim">Encerrar quiz</button></div></div>`;
+  {let primeira=true;MAIS.vu.push(fb.onSnapshot(fb.collection(db,'live',L.id,'e'),s2=>{const c={};s2.docs.forEach(d=>{const e=d.data().e;c[e]=(c[e]||0)+1});
+   if(!primeira)s2.docChanges().forEach(ch=>{if(ch.type!=='removed')emoFloat(ch.doc.data().e,document.querySelector('.telao'))});primeira=false;
+   const el=$('m-tlemo');if(el)el.innerHTML=EMO.filter(([e])=>c[e]).map(([e])=>`<span>${e}<b>${c[e]}</b></span>`).join('')},()=>{}))}
   MAIS.vu.push(fb.onSnapshot(fb.collection(db,'live',L.id,'r'),s=>{const cont={};let n=0;s.docs.forEach(d=>{const o=d.data().o;cont[o]=(cont[o]||0)+1;n++});const el=$('m-lvn');if(el)el.textContent=n+' resposta'+(n===1?'':'s');
    document.querySelectorAll('.tl-op').forEach(x=>{const c=cont[x.dataset.lvo]||0,p=n?Math.round(c/n*100):0;x.querySelector('i').style.width=(L.fase==='resultado'?p:0)+'%';x.querySelector('.tl-p').textContent=L.fase==='resultado'?p+'%':''})},()=>{}));
   return true}
@@ -2155,6 +2167,10 @@ document.addEventListener('click',async e=>{const t=e.target;if(!(t instanceof E
   const ref=fb.doc(fb.collection(db,'duelos'));const d={a:u.uid,an:nomeCurto(S.nome||'Aluno'),b:op,bn:r?r.n:'Colega',ks,ra:null,rb:null,ts:Date.now()};
   try{await fb.setDoc(ref,d)}catch(er){console.error(er);toast('Não foi possível criar o duelo ('+(er.code||'erro')+')');return}
   return jogaDuelo({id:ref.id,...d})}
+ const em=t.closest('[data-emo]');if(em&&MAIS.live){const L=MAIS.live,e2=em.dataset.emo;MAIS.emo=MAIS.emo||{};if(MAIS.emo[L.id]===e2)return;MAIS.emo[L.id]=e2;document.querySelectorAll('#m-emo .emo').forEach(x=>x.classList.toggle('on',x===em));emoFloat(e2);
+  try{await fb.setDoc(fb.doc(db,'live',L.id,'e',u.uid),{e:e2})}catch(er){toast('Reação não enviada ('+(er.code||'erro')+')')}return}
+ const de=t.closest('[data-demo]');if(de){const d=MAIS.duelos.find(x=>x.id===de.dataset.did);if(!d)return;const campo=d.a===u.uid?'ea':'eb';emoFloat(de.dataset.demo);
+  try{await fb.updateDoc(fb.doc(db,'duelos',d.id),{[campo]:de.dataset.demo})}catch(er){toast('Reação não enviada ('+(er.code||'erro')+')')}return}
  const dd=t.closest('[data-duelo]');if(dd){const d=MAIS.duelos.find(x=>x.id===dd.dataset.duelo);if(d)return jogaDuelo(d)}
  const lo=t.closest('.lo');if(lo&&!lo.disabled&&MAIS.live&&MAIS.live.fase==='aberta'){const L=MAIS.live,v=+lo.dataset.v;MAIS.liveResp[L.id]=v;renderEstudo('aovivo');
   try{await fb.setDoc(fb.doc(db,'live',L.id,'r',u.uid),{o:v})}catch(er){delete MAIS.liveResp[L.id];toast('Resposta não enviada ('+(er.code||'erro')+')');renderEstudo('aovivo')}

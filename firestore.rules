@@ -47,6 +47,14 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['o']) && request.resource.data.o is int;
       allow delete: if prof();
     }
+    // Reações do quiz ao vivo: uma por aluno em cada pergunta; todos veem a contagem.
+    match /live/{qid}/e/{uid} {
+      allow read: if logado();
+      allow create, update: if logado() && request.auth.uid == uid && cfg('live').id == qid
+        && request.resource.data.keys().hasOnly(['e'])
+        && request.resource.data.e in ['❤️', '😂', '😮', '😢', '🤯', '👏'];
+      allow delete: if prof();
+    }
     // Chamada: o código fica num documento que só a professora lê.
     match /chamadaCod/{cid} {
       allow read, write: if prof();
@@ -70,7 +78,13 @@ service cloud.firestore {
         (request.auth.uid == resource.data.a && resource.data.ra == null
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ra']))
         || (request.auth.uid == resource.data.b && resource.data.rb == null
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rb'])));
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rb']))
+        || (request.auth.uid == resource.data.a
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ea'])
+          && request.resource.data.ea in ['❤️', '😂', '😮', '😢', '🤯', '👏'])
+        || (request.auth.uid == resource.data.b
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['eb'])
+          && request.resource.data.eb in ['❤️', '😂', '😮', '😢', '🤯', '👏']));
       allow delete: if logado() && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid || prof());
     }
   }
