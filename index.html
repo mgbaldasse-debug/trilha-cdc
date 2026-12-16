@@ -337,6 +337,7 @@ body.in-aula .nav{display:none}
 .done-btn.mini-btn{width:auto;margin:0;padding:8px 14px;min-height:0;font-size:14px}
 #m-prescod{font-size:22px;letter-spacing:.3em;text-align:center}#m-prescod,#m-dtit{padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}#m-dop{flex:1;min-width:0;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
 .rowf input[type=date]{padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.simc{display:block;width:100%;text-align:left;padding:12px 14px;margin:10px 0;border-radius:16px;background:var(--panel);border:2px solid var(--line)!important;color:var(--ink);opacity:.75}.simc small{display:block;color:var(--soft);font-size:12px}.simc b{display:block;font-size:15px;margin:2px 0 6px}.simc .simst{font-size:13px;font-weight:700;color:var(--soft)}.simc.ok{opacity:1}.simc.ok .simst{color:#1a8a5a}.simc.on{opacity:1;border-color:var(--acc,#0f7a7a)!important;box-shadow:0 4px 0 rgba(15,122,122,.25);cursor:pointer}.simc.on .simst{color:var(--acc,#0f7a7a)}
 .simgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.tl-plac ol{list-style:none;padding:0;margin:10px 0;counter-reset:p}.tl-plac li{counter-increment:p;display:flex;align-items:center;gap:14px;padding:10px 16px;margin:6px 0;border-radius:14px;background:#1e2740;font-size:clamp(16px,2.2vw,26px)}.tl-plac li::before{content:counter(p)'º';color:#f5c542;font-weight:800;min-width:2.2em}.tl-plac li span{flex:1}.tl-plac li:nth-child(-n+3){background:#26355c}.tl-med{color:#c9d2e8;font-size:clamp(14px,1.8vw,20px)}
 .lvq{display:block;width:100%;text-align:left;padding:10px 12px;margin:8px 0;border-radius:14px;background:var(--panel);border:2px solid var(--line)!important;color:var(--ink);font-size:14px}.lvq small{display:block;color:var(--soft);font-size:12px}
 .opt.sel{border-color:var(--c)!important;background:color-mix(in srgb,var(--c) 14%,var(--bg))}
@@ -2082,9 +2083,12 @@ function renderMais(sub,V,head){const fb=NUVEM.fb,db=NUVEM.db,u=NUVEM.user;
   return true}
 
  if(sub==='aovivo'){const L=MAIS.live;
+  const simLista=()=>{const F=S.simRev||{};return `<h3 class="esec">Simulados de revisão</h3><p class="mini">10 questões estilo concurso por aula. Cada simulado abre quando a professora libera em sala.</p>`+Object.keys(REV).map(n=>{const ab=L&&L.sim==n&&L.fase!=='placar',f=F[n];
+    return ab?`<button type="button" class="simc on" data-simin="${n}"><small>Aula ${n} · liberado agora</small><b>${REV[n].t}</b><span class="simst">Toque para fazer</span></button>`:`<div class="simc${f!==undefined?' ok':''}"><small>Aula ${n} · 10 questões</small><b>${REV[n].t}</b><span class="simst">${f!==undefined?'Concluído · '+f+' de '+REV[n].q.length:'🔒 Aguardando liberação da professora'}</span></div>`}).join('')};
   if(L&&L.fase==='placar'){const ac=(L.seq||[]).filter((id,i)=>MAIS.liveResp[id]!==undefined&&certa(qPorChave('r'+L.sim+':'+i),MAIS.liveResp[id])).length,resp=(L.seq||[]).filter(id=>MAIS.liveResp[id]!==undefined).length;
-   V.innerHTML=head('Quiz ao vivo','Simulado encerrado')+`<div class="epane"><p class="q">Simulado de revisão · aula ${L.sim}</p><p>Você acertou <b>${ac} de ${REV[L.sim].q.length}</b> questões${resp<REV[L.sim].q.length?` (respondeu ${resp})`:''}.</p><p class="mini">O placar da turma está no telão. As questões que você errou valem a pena revisar na apostila da aula ${L.sim}.</p></div>`;return true}
-  if(!L){V.innerHTML=head('Quiz ao vivo','Em sala')+'<div class="epane"><p class="mini">Nenhuma pergunta no ar. Quando a professora lançar uma pergunta, ela aparece aqui.</p></div>';return true}
+   V.innerHTML=head('Quiz ao vivo','Simulado encerrado')+`<div class="epane"><p class="q">Simulado de revisão · aula ${L.sim}</p><p>Você acertou <b>${ac} de ${REV[L.sim].q.length}</b> questões${resp<REV[L.sim].q.length?` (respondeu ${resp})`:''}.</p><p class="mini">O placar da turma está no telão. As questões que você errou valem a pena revisar na apostila da aula ${L.sim}.</p>${simLista()}</div>`;if(!S.simRev||S.simRev[L.sim]!==ac){S.simRev=S.simRev||{};S.simRev[L.sim]=ac;save()}return true}
+  if(!L){V.innerHTML=head('Quiz ao vivo','Em sala')+'<div class="epane"><p class="mini">Nenhuma pergunta no ar. Quando a professora lançar uma pergunta, ela aparece aqui.</p>'+simLista()+'</div>';return true}
+  if(L.sim&&MAIS.simIn!==L.sim){V.innerHTML=head('Quiz ao vivo','Em sala')+'<div class="epane">'+simLista()+'</div>';return true}
   const q=qPorChave(L.k),minha=MAIS.liveResp[L.id];
   const op=q.ce!==undefined?[['1','Certo'],['0','Errado']]:q.o.map((o,i)=>[String(i),'<b>'+'ABCDE'[i]+'</b><span>'+o+'</span>']);
   let corpo=`<p class="q">${q.q}</p><div class="${q.ce!==undefined?'ce':'opts'}">${op.map(([v,t])=>{let c='';if(L.fase==='resultado'){if(certa(q,+v))c=' right';else if(minha===+v)c=' wrong'}else if(minha===+v)c=' sel';return `<button type="button" class="opt lo${c}" data-v="${v}"${minha!==undefined||L.fase!=='aberta'?' disabled':''}>${t}</button>`}).join('')}</div>`;
@@ -2193,6 +2197,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!(t instanceof E
  /* professora */
  if(!S.prof)return;
  const la=t.closest('[data-lvau]');if(la){MAIS.lvAu=+la.dataset.lvau;return renderEstudo('aovivo-prof')}
+ const si=t.closest('[data-simin]');if(si){MAIS.simIn=+si.dataset.simin;return renderEstudo('aovivo')}
  const ls=t.closest('[data-lvsim]');if(ls){const n=+ls.dataset.lvsim,id=rid();try{await fb.setDoc(fb.doc(db,'config','live'),{id,k:'r'+n+':0',fase:'aberta',ts:Date.now(),sim:n,i:0,seq:[id]})}catch(er){toast('Não foi possível lançar ('+(er.code||'erro')+')')}return}
  const lk=t.closest('[data-lvk]');if(lk){try{await fb.setDoc(fb.doc(db,'config','live'),{id:rid(),k:lk.dataset.lvk,fase:'aberta',ts:Date.now()})}catch(er){toast('Não foi possível lançar ('+(er.code||'erro')+')')}return}
  if(b.id==='m-lvres'){try{await fb.setDoc(fb.doc(db,'config','live'),{...MAIS.live,fase:'resultado'})}catch(er){toast('Erro ('+(er.code||'erro')+')')}return}
