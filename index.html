@@ -1593,7 +1593,7 @@ function renderJogo(){stopG();document.documentElement.style.setProperty('--c','
   <button type="button" class="ghost" id="j-cod">Tenho um código da professora</button>
   <h2>Álbum de bichinhos <span class="mini">${BICHOS.concat([RARO]).filter(b=>(S.bichos||{})[b[0]]).length} de ${BICHOS.length+1}</span></h2>
   <p class="mini">De minuto em minuto um bichinho do Mato Grosso espia na tela. Toque nele antes que ele fuja: vale 5 pontos. A cada 30 minutos de uso aparece um ultrarraro, que vale 50.</p>
-  <div class="album">${BICHOS.map(b=>{const n=(S.bichos||{})[b[0]];return `<div class="al${n?'':' no'}">${b[3]}${n?b[1]:'???'}<small>${n?b[2]:'Ainda não visto'}</small></div>`}).join('')}${(()=>{const b=RARO,n=(S.bichos||{})[b[0]];return `<div class="al ur${n?'':' no'}"><span class="urtag">Ultrarraro</span>${b[3]}${n?b[1]:'???'}<small>${n?b[2]:'Aparece a cada 30 minutos de uso. Fique atento.'}</small></div>`})()}</div>
+  <div class="album">${BICHOS.map(b=>{const n=(S.bichos||{})[b[0]];return `<div class="al${n?'':' no'}">${b[3]}${n?b[1]:'???'}<small>${n?b[2]:'Ainda não visto'}</small></div>`}).join('')}${(()=>{const b=RARO,n=(S.bichos||{})[b[0]];return `<div class="al ur${n?'':' no'}"><span class="urtag">Ultrarraro</span>${b[3]}${n?b[1]:'???'}<small>${n?b[2]:'Aparece a cada 30 minutos de uso. Fique atento.'}</small>${S.prof?'<button type="button" class="done-btn" id="j-raro" style="margin-top:8px;font-size:12px;padding:6px 10px">Soltar agora</button>':''}</div>`})()}</div>
   <h2>Medalhas <span class="mini">${ok} de ${bs.length}</span></h2>
   <div class="medals">${bs.map(b=>`<div class="md${b[3]?' ok':''}"><span class="rib"></span><span class="ic">${b[3]?b[0]:lockSvg}</span><strong>${b[1]}</strong><small>${b[2]}</small></div>`).join('')}</div>
   <h2>Plano de carreira</h2>
@@ -2360,6 +2360,7 @@ $('f-nome').addEventListener('submit',async e=>{e.preventDefault();const nm=$('i
 
 route();
 nuvemInit().then(ok=>{if(!ok&&(!S.nome||!S.mat)&&!S.prof&&!location.hash.startsWith('#aula'))askName()});
+document.addEventListener('click',e=>{if(e.target.closest('#j-raro')&&S.prof){if(location.hash==='#jogo')soltaRaro()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{if(!(S.dias||[]).includes(hoje()))save()}catch(e){}
 }
