@@ -1774,7 +1774,7 @@ function renderEstudo(sub){document.documentElement.style.setProperty('--c','#0d
    ${T('jur','juris','Súmulas e julgados',nj+' cartões','#7a3ec8')}${T('err','erros','Caderno de erros',ne?ne+' para revisar':'Nenhum erro salvo','#d93a3a')}
    ${T('caso','casos','Casos práticos',nc+' de '+CASOS.length+' liberados','#15955a')}${T('ag','agenda','Calendário','Aulas e avaliações','#0d7680')}
    ${NUVEM.on&&NUVEM.user?T('q','desafio','Desafio da semana',MAIS.desafio&&MAIS.desafio.ate>=hoje()?'Aberto até '+dBR(MAIS.desafio.ate):'Classificação','#c98d00')+T('caso','duelos','Duelos','Desafie um colega','#d93a3a')+T('prof','aovivo','Quiz ao vivo',MAIS.live&&MAIS.live.fase==='aberta'?'Pergunta no ar agora':'Responda em sala','#ec7410')+T('ag','presenca','Presença',MAIS.cham&&MAIS.cham.aberta?'Chamada aberta':'Registrar presença','#15955a')+T('jur','mural','Mural',MAIS.mural.length+' aviso(s)','#7a3ec8'):''}
-   ${NUVEM.on?'':T('env','enviar','Enviar progresso','Código para a professora','#5b6378')+T('err','salvar','Salvar progresso','Código de recuperação','#1d5bd8')}${S.mat?`<p class="mini" style="grid-column:1/-1;margin:0">Conectado como ${esc(S.nome)}${NUVEM.user?' · '+esc(NUVEM.user.email||''):' · usuário '+esc(S.mat)}. <button type="button" class="lnk" id="e-login">Alterar nome</button>${NUVEM.user?' · <button type="button" class="lnk" id="e-logout">Sair da conta</button> · <button type="button" class="lnk" id="e-excl">Excluir meus dados</button>':''}</p>`:''}${S.prof?T('prof','prof','Painel da professora','Turma e códigos','#141a2b'):''}
+   ${NUVEM.on?'':T('env','enviar','Enviar progresso','Código para a professora','#5b6378')+T('err','salvar','Salvar progresso','Código de recuperação','#1d5bd8')}${S.mat?`<p class="mini" style="grid-column:1/-1;margin:0">Conectado como ${esc(S.nome)}${NUVEM.user?' · '+esc(NUVEM.user.email||''):' · usuário '+esc(S.mat)}. <button type="button" class="lnk" id="e-login">Alterar nome</button>${NUVEM.user?' · progresso salvo automaticamente ✓ · <button type="button" class="lnk" id="e-logout">Sair da conta</button> · <button type="button" class="lnk" id="e-excl">Excluir meus dados</button>':''}</p>`:''}${S.prof?T('prof','prof','Painel da professora',NUVEM.on?'Turma em tempo real':'Turma e códigos','#141a2b'):''}
    </div>`;return}
  if(sub==='lei'){if(!ab.length){V.innerHTML=head('Lei seca','Dispositivos do CDC')+vazio;return}
   const n=ab.includes(EST.au)?EST.au:ab[0];EST.au=n;
@@ -1833,7 +1833,7 @@ function renderEstudo(sub){document.documentElement.style.setProperty('--c','#0d
 }
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function indiceTurma(al){const Q={};al.forEach(s=>Object.entries(s.q||{}).forEach(([k,v])=>{if(!C[k.split(':')[0]]||!C[k.split(':')[0]].quiz[+k.split(':')[1]])return;const t=Q[k]=Q[k]||[0,0];t[0]+=v[0];t[1]+=v[1]}));
- const ks=Object.keys(Q);if(!ks.length)return '<h3 class="esec">Índice de acertos e erros</h3><p class="mini">Aparece quando os códigos dos alunos trouxerem respostas de testes, simulados ou do banco de questões.</p>';
+ const ks=Object.keys(Q);if(!ks.length)return '<h3 class="esec">Índice de acertos e erros</h3><p class="mini">Aparece automaticamente quando os alunos responderem testes, simulados ou o banco de questões.</p>';
  const A={};ks.forEach(k=>{const n=k.split(':')[0],t=A[n]=A[n]||[0,0];t[0]+=Q[k][0];t[1]+=Q[k][1]});
  const pc=v=>Math.round(v[0]/(v[0]+v[1])*100),ae=v=>`${v[0]} acerto${v[0]===1?'':'s'}, ${v[1]} erro${v[1]===1?'':'s'}`;
  const aul=Object.keys(A).sort((a,b)=>pc(A[a])-pc(A[b]));
@@ -2043,8 +2043,8 @@ function maisPainel(al){if(!NUVEM.on)return'';
 
 async function cfgSet(campo,valor,msg){const fb=NUVEM.fb;try{await fb.setDoc(fb.doc(NUVEM.db,'config','turma'),{[campo]:valor},{mergeFields:[campo]});if(msg)toast(msg);return true}catch(e){console.error(e);toast('Não foi possível salvar ('+((e&&e.code)||'erro')+')');return false}}
 function relatorio(){const T=NUVEM.turma||{};const al=Object.entries(T).map(([uid,s])=>({uid,...s})).sort((a,b)=>(a.n||'').localeCompare(b.n||''));
- const cab=['Nome','Usuário','E-mail','Equipe','Pontos','Presenças','Último acesso'].concat(AULAS.map(a=>a.prova?'N'+(a.n/5)+' (%)':'Aula '+a.n+' (%)'),['Questões respondidas','Acertos (%)','Erros pendentes']);
- const lin=al.map(s=>{let r=0,w=0;Object.values(s.q||{}).forEach(v=>{r+=v[0];w+=v[1]});return [s.n,s.m,s.email,MAIS.equipes[s.uid]||'',s.x,s.pres||0,dBR(s.d)].concat(AULAS.map(a=>s.a[a.n]?s.a[a.n][1]:''),[r+w,r+w?Math.round(r/(r+w)*100):'',s.e])});
+ const cab=['Nome','Usuário','E-mail','Equipe','Pontos','Presenças','Último acesso'].concat(AULAS.map(a=>a.prova?'N'+(a.n/5)+' (%)':'Aula '+a.n+' (%)'),['Questões respondidas','Acertos (%)','Erros pendentes','Desafios respondidos','Selos']);
+ const lin=al.map(s=>{let r=0,w=0;Object.values(s.q||{}).forEach(v=>{r+=v[0];w+=v[1]});return [s.n,s.m,s.email,MAIS.equipes[s.uid]||'',s.x,s.pres||0,dBR(s.d)].concat(AULAS.map(a=>s.a[a.n]?s.a[a.n][1]:''),[r+w,r+w?Math.round(r/(r+w)*100):'',s.e,s.desf||0,s.selos||0])});
  baixa('relatorio-turma-cdc-'+hoje()+'.csv',csv([cab].concat(lin)),'text/csv');toast('Relatório baixado. Abra no Excel ou no Google Planilhas.')}
 function rankEquipes(){const eq={};(NUVEM.rank||[]).forEach(r=>{const e=MAIS.equipes[r.id];if(!e)return;const o=eq[e]=eq[e]||{n:e,x:0,m:0};o.x+=r.x||0;o.m++});return Object.values(eq).sort((a,b)=>b.x-a.x)}
 function equipesHtml(){if(!NUVEM.on)return'';const l=rankEquipes();if(!l.length)return'';const minha=MAIS.equipes[NUVEM.user&&NUVEM.user.uid];
@@ -2131,14 +2131,15 @@ async function entrou(u){const fb=NUVEM.fb;NUVEM.unsubs.forEach(f=>f());NUVEM.un
  maisSubs(fb,u);
  NUVEM.unsubs.push(fb.onSnapshot(fb.query(fb.collection(NUVEM.db,'ranking'),fb.orderBy('x','desc'),fb.limit(200)),q=>{NUVEM.rank=q.docs.map(d=>({id:d.id,...d.data()}));if(location.hash==='#jogo'&&!G)renderJogo()},()=>{}));
  if(S.prof)NUVEM.unsubs.push(fb.onSnapshot(fb.collection(NUVEM.db,'alunos'),q=>{const T={};q.docs.forEach(d=>{const v=d.data(),s=v.s||{};if(d.id===u.uid)return;const a={};AULAS.forEach(x=>{const z=(s.a||{})[x.n];if(z&&(z.lido||z.best))a[x.n]=[z.lido?1:0,Math.round((z.best||0)*100)]});
-   T[d.id]={uid:d.id,pres:Object.keys(s.pres||{}).length,n:v.nome||s.nome||'',m:v.usuario||s.mat||'',x:v.xp||0,a,e:Object.keys(s.err||{}).length,d:v.dia||'',q:s.qs||{},email:v.email||''}});NUVEM.turma=T;if(location.hash==='#estudo/prof')renderEstudo('prof')},()=>{}));
+   T[d.id]={uid:d.id,pres:Object.keys(s.pres||{}).length,desf:Object.keys(s.desf||{}).length,selos:Object.keys(s.selos||{}).length,n:v.nome||s.nome||'',m:v.usuario||s.mat||'',x:v.xp||0,a,e:Object.keys(s.err||{}).length,d:v.dia||'',q:s.qs||{},email:v.email||''}});NUVEM.turma=T;if(location.hash==='#estudo/prof')renderEstudo('prof')},()=>{}));
  if(!S.nome)askName();else if(S.av===undefined)askAvatar();
  route()}
 let reRenderT=0;function reRender(){clearTimeout(reRenderT);reRenderT=setTimeout(()=>{if(!G&&!qz?.fim&&!EST.eq&&!EST.caso&&!MAIS.q&&!/aovivo-prof|chamada-prof/.test(location.hash))route()},50)}
-function nuvemPush(){if(!nuvemPronta())return;clearTimeout(NUVEM.t);NUVEM.t=setTimeout(async()=>{const fb=NUVEM.fb,u=NUVEM.user;if(!u)return;
+function nuvemPush(ja){if(!nuvemPronta())return;clearTimeout(NUVEM.t);NUVEM.t=setTimeout(async()=>{const fb=NUVEM.fb,u=NUVEM.user;if(!u)return;
  const s=Object.assign({},S);delete s.turma;const xp=xpTotal();
  try{await fb.setDoc(fb.doc(NUVEM.db,'alunos',u.uid),{s,nome:S.nome||'',usuario:S.mat||'',email:u.email||'',xp,dia:hoje(),atualizado:fb.serverTimestamp()});
-  if(!S.prof)await fb.setDoc(fb.doc(NUVEM.db,'ranking',u.uid),{n:nomeCurto(S.nome||'Aluno'),x:xp})}catch(e){console.error(e)}},1200)}
+  if(!S.prof)await fb.setDoc(fb.doc(NUVEM.db,'ranking',u.uid),{n:nomeCurto(S.nome||'Aluno'),x:xp})}catch(e){console.error(e)}},ja===true?0:1200)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')nuvemPush(true)});window.addEventListener('pagehide',()=>nuvemPush(true));
 function ytId(u){try{const x=new URL(u);const h=x.hostname.replace(/^www\.|^m\./,'');
  if(h==='youtu.be')return x.pathname.slice(1).split('/')[0]||null;
  if(h==='youtube.com'||h==='youtube-nocookie.com'){if(x.searchParams.get('v'))return x.searchParams.get('v');const m=x.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{6,})/);return m?m[1]:null}
