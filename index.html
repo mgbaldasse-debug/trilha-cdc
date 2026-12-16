@@ -318,6 +318,25 @@ body.in-aula .nav{display:none}
 .awn::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:7px;background:radial-gradient(circle at 50% 0,#fff 4.5px,transparent 5px) 0 0/18px 7px}
 .node.prova .awn{background:repeating-linear-gradient(90deg,#f5b400 0 9px,#141a2b 9px 18px)}
 .node.lock .awn{filter:grayscale(1);opacity:.6}
+.mcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:calc(100% - 32px);margin:10px 16px 0;padding:12px 14px;border-radius:16px;text-align:left;background:var(--panel);border:2px solid var(--line)!important;color:var(--ink);font-size:14px}.mcard b{font-size:15px}.mcard span{color:var(--soft)}
+.mcard.live{border-color:#d93a3a!important;background:color-mix(in srgb,#d93a3a 12%,var(--bg))}.mcard.live b{color:#d93a3a}.mcard.pres{border-color:#15955a!important}.mcard.des{border-color:#c98d00!important;background:color-mix(in srgb,#f5b400 12%,var(--bg))}
+.mural{margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:var(--panel)}.mural header{display:flex;justify-content:space-between;align-items:center}.mural article{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.mural small,.aviso small{color:var(--soft);font-size:12px}.mural p,.aviso p{margin:2px 0 0;font-size:14px;white-space:pre-wrap}
+.aviso{background:var(--panel);border-radius:14px;padding:10px 12px;margin:8px 0}
+.streak{display:flex;align-items:center;gap:10px;margin:12px 16px 0;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,#ec7410 10%,var(--bg));border:2px solid color-mix(in srgb,#ec7410 30%,var(--bg))}.streak .fogo{font-size:26px}.streak div{flex:1}.streak b{display:block;font-size:15px}.streak small{color:var(--soft);font-size:12.5px}.streak .lnk{font-size:13px;white-space:nowrap}
+.mrank{list-style:none;padding:0;margin:6px 0}.mrank li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--panel);margin:6px 0}.mrank li span{font-weight:800;min-width:30px;color:var(--soft)}.mrank li b{flex:1}.mrank li small{color:var(--soft);font-size:12.5px}.mrank li.eu{outline:2px solid var(--c)}
+.duelo{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--panel);margin:8px 0;border-left:5px solid var(--line)}.duelo div{flex:1}.duelo b{display:block;font-size:15px}.duelo small{color:var(--soft);font-size:13px}.duelo.win{border-left-color:#15955a}.duelo.lose{border-left-color:#d93a3a}
+.done-btn.mini-btn{width:auto;margin:0;padding:8px 14px;min-height:0;font-size:14px}
+#m-prescod{font-size:22px;letter-spacing:.3em;text-align:center}#m-prescod,#m-dtit{padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}#m-dop{flex:1;min-width:0;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.rowf input[type=date]{padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.lvq{display:block;width:100%;text-align:left;padding:10px 12px;margin:8px 0;border-radius:14px;background:var(--panel);border:2px solid var(--line)!important;color:var(--ink);font-size:14px}.lvq small{display:block;color:var(--soft);font-size:12px}
+.opt.sel{border-color:var(--c)!important;background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.alerta{background:color-mix(in srgb,#d93a3a 10%,var(--bg));border-left:4px solid #d93a3a;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}
+.bigcode{font-family:"Baloo 2";font-weight:800;font-size:84px;letter-spacing:.15em;text-align:center;color:var(--c);line-height:1.1;margin:10px 0}
+.eqrank{margin:14px 16px 0}.eqrank h3{font-size:18px;margin:0 0 4px}
+.telao{position:fixed;inset:0;z-index:60;overflow:auto;background:#0f1424;color:#fff;padding:20px 22px 30px;display:flex;flex-direction:column;gap:14px}.tl-top{display:flex;gap:12px;align-items:center;font-weight:800;opacity:.9;flex-wrap:wrap}.tl-top span:first-child{flex:1}.tl-top .ghost{color:#fff;border-color:rgba(255,255,255,.4)!important;width:auto;margin:0}
+.tl-q{font-family:"Baloo 2";font-size:clamp(22px,3.4vw,44px);line-height:1.2;margin:6px 0}.tl-ops{display:grid;gap:10px}.tl-op{position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:#1e2740;overflow:hidden;font-size:clamp(16px,2vw,26px)}.tl-op.ok{outline:4px solid #2bd17e}
+.tl-l{font-weight:800;color:#ffcf3d;min-width:22px;z-index:1}.tl-t{flex:1;z-index:1}.tl-bar{position:absolute;inset:0;pointer-events:none}.tl-bar i{display:block;height:100%;width:0;background:rgba(255,207,61,.22);transition:width .6s}.tl-op.ok .tl-bar i{background:rgba(43,209,126,.3)}.tl-p{z-index:1;font-size:clamp(16px,2vw,26px)}
+.tl-x{background:#1e2740;border-radius:14px;padding:12px 16px;font-size:clamp(14px,1.6vw,20px)}.tl-btns{display:flex;gap:10px;flex-wrap:wrap}.tl-btns .done-btn,.tl-btns .ghost{width:auto;margin:0}.tl-btns .ghost{color:#fff;border-color:rgba(255,255,255,.4)!important}
 .bunt{display:block;width:calc(100% - 32px);height:22px;margin:8px 16px 0;border-radius:11px}
 .dica{display:flex;align-items:center;gap:8px;margin:14px 16px 0;width:calc(100% - 32px);background:linear-gradient(90deg,#fff3e6,#ffe3c4);border-radius:22px;padding:8px 12px;text-align:left;box-shadow:0 4px 0 #ffcfa0}
 .dica .dm{width:62px;height:62px;flex:none;animation:bob 2s ease-in-out infinite}.dica .dm svg{width:100%;height:100%}
@@ -484,6 +503,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   </div>
   <button type="button" class="dica" id="h-dica" aria-label="Outra dica"><span class="dm" id="h-masc"></span><span class="fala" id="h-fala">Toque para ver um artigo do CDC.</span></button>
   <button class="cont" id="h-cont" type="button"></button>
+  <div id="h-mais"></div>
   <div id="h-trail"></div>
   <p class="foot">Seu progresso fica salvo neste aparelho e navegador. Conteúdo baseado na apostila da disciplina (Profa. Milena Gabriela Baldasse da Silva). Atualizado com as três etapas.</p>
 </section>
@@ -1318,6 +1338,7 @@ function renderHome(){
  $('s-xp').textContent=xp;$('s-st').textContent=stars;
  $('s-pc').textContent=Math.round(prog/AULAS.length*100)+'%';
  {const sb=$('h-salva'),tem=xp>0||(S.lib||[]).length;sb.hidden=NUVEM.on||!(tem&&(!STORE_OK||!S.recEm||Date.now()-S.recEm>7*864e5));sb.innerHTML=STORE_OK?'Guarde seu <b>código de recuperação</b> para não perder o progresso. Toque aqui.':'Este navegador não está salvando seu progresso. <b>Toque aqui e copie seu código de recuperação</b> antes de sair.';sb.classList.toggle('alerta',!STORE_OK)}
+ $('h-mais').innerHTML=maisHome();
  const nv=nivel(xp);$('h-lvl').textContent=nv.i+1;$('h-lvlname').textContent=nv.nome;
  const prox=abertas.find(a=>progAula(a.n)<.99)||abertas[abertas.length-1];
  const pc=$('h-cont');if(!prox){pc.style.setProperty('--c','#141a2b');pc.innerHTML='<span class="n">?</span><span><small>Aulas bloqueadas</small><strong>Digite o código que a professora passar em sala</strong></span>';pc.onclick=()=>askCode();}else{pc.style.setProperty('--c',cor(prox.e));
@@ -1525,11 +1546,11 @@ function renderJogo(){stopG();document.documentElement.style.setProperty('--c','
   <div class="rkbox"><div class="rk">${nv.nome}</div>
    <div class="xpb"><i style="width:${pct}%"></i><span>${xp} pts</span></div>
    <div class="mini">${nv.prox?`Mais ${nv.prox-xp} pontos para virar <b>${RANKS[nv.i+1][1]}</b>`:'Nível máximo alcançado.'}</div>
-   <div class="chips"><span><b>${xp}</b>pontos</span><span><b>${st}</b>estrelas</span><span><b>${ok}</b>medalhas</span><span><b>${nb}</b>bichinhos</span></div>
+   <div class="chips"><span><b>${xp}</b>pontos</span><span><b>${st}</b>estrelas</span><span><b>${ok}</b>medalhas</span><span><b>${nb}</b>bichinhos</span>${Object.keys(S.selos||{}).length?`<span><b>${Object.keys(S.selos).length}</b>selos 🏆</span>`:''}</div>
    <div class="btns"><button type="button" class="chg" id="j-av">Trocar avatar</button><button type="button" class="chg alt" id="j-ac">Provador</button></div></div>
  </div>
  <div class="vitrine"><div class="vt">Vitrine de conquistas</div><div class="shelf">${vit.length?vit.map(b=>`<span class="vm" title="${b[1]}">${b[0]}</span>`).join(''):'<em>Nenhuma medalha conquistada ainda.</em>'}</div></div>
- ${rankingHtml()}
+ ${rankingHtml()}${equipesHtml()}
  <div class="sec">
   <h2>Minijogos</h2>
   <div class="mg">
@@ -1648,7 +1669,7 @@ function mallSvg(){const cor=['#ff7a59','#1d5bd8','#15955a','#f5b400','#ff9ec7',
  let tiles='';for(let i=0;i<10;i++)for(let j=0;j<2;j++)tiles+=`<rect x="${i*40+(j%2)*20}" y="${300+j*20}" width="20" height="20" fill="#fff" opacity=".35"/>`;
  return `<svg class="mall" viewBox="0 0 400 340" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
  <rect width="400" height="340" fill="#ffe3c4"/><rect y="0" width="400" height="210" fill="#fff1df"/>${prod}
- <path d="M0 8q200 30 400 0" stroke="#5b6378" stroke-width="2" fill="none"/>${flags}
+ 
  <rect x="0" y="210" width="400" height="130" fill="#ffb98a"/><rect y="300" width="400" height="40" fill="#ff9f6a"/>${tiles}
  <path d="M200 40L120 300h160z" fill="#fff" opacity=".35"/>
  </svg>`}
@@ -1743,6 +1764,7 @@ function renderEstudo(sub){document.documentElement.style.setProperty('--c','#0d
  const head=(t,s)=>`<div class="ehead">${sub?'<button type="button" class="back" data-go="estudo" aria-label="Voltar">←</button>':''}<div><small>${s}</small><h2>${t}</h2></div></div>`;
  const vazio='<div class="vazio"><div class="lockbig"><svg viewBox="0 0 24 24" width="34" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="#f5b400"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#f5b400" stroke-width="2.5" fill="none"/></svg></div><p>Esta seção usa as aulas liberadas. Digite o código que a professora passar em sala.</p><button type="button" class="done-btn" id="e-cod">Tenho um código</button></div>';
  const chips=(sel,todas)=>`<div class="chipsel">${todas?`<button type="button" class="ch${sel===null?' on':''}" data-au="">Todas</button>`:''}${ab.map(n=>`<button type="button" class="ch${sel===n?' on':''}" data-au="${n}">Aula ${n}</button>`).join('')}</div>`;
+ if(['mural','desafio','duelos','aovivo','presenca','aovivo-prof','chamada-prof'].includes(sub)&&renderMais(sub,V,head))return;
  if(!sub){const ne=Object.keys(S.err||{}).length,nj=ab.reduce((t,n)=>t+juris(n).length,0),nl=ab.reduce((t,n)=>t+(LEI[n]||[]).length,0),nq=ab.reduce((t,n)=>t+C[n].quiz.length,0),nc=CASOS.filter(c=>ab.includes(c.au)).length;
   const T=(k,id,t,s,cor)=>`<button type="button" class="etile" data-go="estudo/${id}" style="--t:${cor}"><span class="eic">${ic(k)}</span><strong>${t}</strong><small>${s}</small></button>`;
   V.innerHTML=`<div class="ehero"><svg class="ebg" viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g opacity=".18" fill="#fff"><rect x="20" y="30" width="16" height="90" rx="3"/><rect x="40" y="20" width="14" height="100" rx="3"/><rect x="58" y="40" width="18" height="80" rx="3"/><rect x="300" y="26" width="16" height="94" rx="3"/><rect x="320" y="44" width="14" height="76" rx="3"/><rect x="338" y="30" width="20" height="90" rx="3"/><path d="M200 18l40 26H160z"/><rect x="168" y="48" width="8" height="54"/><rect x="186" y="48" width="8" height="54"/><rect x="206" y="48" width="8" height="54"/><rect x="224" y="48" width="8" height="54"/><rect x="156" y="104" width="88" height="10"/></g></svg>
@@ -1751,6 +1773,7 @@ function renderEstudo(sub){document.documentElement.style.setProperty('--c','#0d
    ${T('lei','lei','Lei seca',nl+' dispositivos','#1d5bd8')}${T('q','questoes','Banco de questões',nq+' questões','#ec7410')}
    ${T('jur','juris','Súmulas e julgados',nj+' cartões','#7a3ec8')}${T('err','erros','Caderno de erros',ne?ne+' para revisar':'Nenhum erro salvo','#d93a3a')}
    ${T('caso','casos','Casos práticos',nc+' de '+CASOS.length+' liberados','#15955a')}${T('ag','agenda','Calendário','Aulas e avaliações','#0d7680')}
+   ${NUVEM.on&&NUVEM.user?T('q','desafio','Desafio da semana',MAIS.desafio&&MAIS.desafio.ate>=hoje()?'Aberto até '+dBR(MAIS.desafio.ate):'Classificação','#c98d00')+T('caso','duelos','Duelos','Desafie um colega','#d93a3a')+T('prof','aovivo','Quiz ao vivo',MAIS.live&&MAIS.live.fase==='aberta'?'Pergunta no ar agora':'Responda em sala','#ec7410')+T('ag','presenca','Presença',MAIS.cham&&MAIS.cham.aberta?'Chamada aberta':'Registrar presença','#15955a')+T('jur','mural','Mural',MAIS.mural.length+' aviso(s)','#7a3ec8'):''}
    ${NUVEM.on?'':T('env','enviar','Enviar progresso','Código para a professora','#5b6378')+T('err','salvar','Salvar progresso','Código de recuperação','#1d5bd8')}${S.mat?`<p class="mini" style="grid-column:1/-1;margin:0">Conectado como ${esc(S.nome)}${NUVEM.user?' · '+esc(NUVEM.user.email||''):' · usuário '+esc(S.mat)}. <button type="button" class="lnk" id="e-login">Alterar nome</button>${NUVEM.user?' · <button type="button" class="lnk" id="e-logout">Sair da conta</button> · <button type="button" class="lnk" id="e-excl">Excluir meus dados</button>':''}</p>`:''}${S.prof?T('prof','prof','Painel da professora','Turma e códigos','#141a2b'):''}
    </div>`;return}
  if(sub==='lei'){if(!ab.length){V.innerHTML=head('Lei seca','Dispositivos do CDC')+vazio;return}
@@ -1803,6 +1826,7 @@ function renderEstudo(sub){document.documentElement.style.setProperty('--c','#0d
   <button type="button" class="ghost" id="p-tsv">Copiar tabela para planilha</button> ${NUVEM.on?'':'<button type="button" class="ghost" id="p-zera">Apagar turma</button>'}`:'<p class="mini">Nenhum aluno adicionado ainda.</p>'}
   ${NUVEM.on?'<h3 class="esec">Ranking da turma</h3><p class="mini">O ranking da aba Jogo se atualiza sozinho para todos os alunos.</p>':''}${!NUVEM.on&&al.length?`<h3 class="esec">Ranking da turma</h3><p class="mini">Gere o código e envie à turma (SIGAA, WhatsApp). O aluno cola o código na aba Jogo. Se preferir que o ranking apareça para todos sem colar nada, mande o código no chat do projeto para publicar na trilha. Só aparecem o primeiro nome e a inicial do sobrenome.</p><button type="button" class="done-btn" id="p-rank">Gerar código do ranking</button><textarea class="codebox" id="p-rk" readonly hidden></textarea>`:''}
   ${indiceTurma(al)}
+  ${maisPainel(al)}
   <h3 class="esec">Códigos das aulas</h3><p class="mini">Digite o código mestre para exibir os códigos de liberação.</p>
   <form id="p-cofre" class="rowf"><input id="p-mestre" placeholder="Código mestre" autocomplete="off"><button class="done-btn" type="submit">Ver códigos</button></form><div id="p-codes"></div>
   <h3 class="esec">Liberar para toda a turma</h3>${NUVEM.on?`<p class="mini">Ligue uma aula para abri-la para todos os alunos na hora. Os códigos continuam valendo para quem quiser liberar antes.</p><div class="libs">${AULAS.map(a=>`<label class="libsw"><input type="checkbox" data-lib="${a.n}"${NUVEM.lib.includes(a.n)?' checked':''}><span>${a.prova?a.t:'Aula '+a.n+' · '+a.t}</span><small>${a.d}</small></label>`).join('')}</div><h3 class="esec">Videoaulas (YouTube)</h3><p class="mini">Cole o link do vídeo de cada aula e toque fora do campo para salvar. O vídeo aparece no topo do resumo da aula. Deixe vazio para retirar.</p><div class="libs">${AULAS.filter(a=>!a.prova).map(a=>`<label class="libsw vid"><span>Aula ${a.n} · ${a.t}</span><input type="url" inputmode="url" placeholder="https://youtu.be/..." data-vid="${a.n}" value="${esc((NUVEM.videos||{})[a.n]||'')}"></label>`).join('')}</div>`:'<p class="mini">Hoje cada aluno libera a aula no próprio aparelho com o código. Para abrir uma aula para todos de uma vez, sem código, peça a liberação geral e a página é republicada.</p>'}`;return}
@@ -1871,13 +1895,211 @@ $('v-estudo').addEventListener('click',async e=>{const t=e.target;
  if(b.id==='p-add'){let ok=0,bad=0;S.turma=S.turma||{};$('p-cola').value.split(/\s+/).filter(l=>l.startsWith('CDC-')).forEach(l=>{const o=leCodigo(l);if(o&&o.n){S.turma[((o.m||'')+'|'+o.n).toLowerCase()]=o;ok++}else bad++});save();EST.turmaMsg=`${ok} código(s) adicionados${bad?`, ${bad} inválido(s)`:''}.`;return renderEstudo('prof')}
  if(b.id==='p-rank'){const x=$('p-rk');x.hidden=false;x.value=codRanking(Object.values(S.turma||{}));x.select();try{await navigator.clipboard.writeText(x.value);toast('Código do ranking copiado')}catch(er){}return}
  if(b.id==='p-zera'){S.turma={};save();EST.turmaMsg='';return renderEstudo('prof')}
- if(b.id==='p-tsv'){const al=Object.values(S.turma||{});const lin=[['Usuário','Nome completo','Pontos'].concat(AULAS.map(a=>a.prova?'N'+(a.n/5):'Aula '+a.n),['Erros','Data']).join('\t')].concat(al.map(s=>[s.m||'',s.n,s.x].concat(AULAS.map(a=>s.a[a.n]?s.a[a.n][1]:''),[s.e,s.d]).join('\t')));
+ if(b.id==='p-tsv'){const al=Object.values(NUVEM.on?NUVEM.turma:(S.turma||{}));const lin=[['Usuário','Nome completo','Pontos'].concat(AULAS.map(a=>a.prova?'N'+(a.n/5):'Aula '+a.n),['Erros','Data']).join('\t')].concat(al.map(s=>[s.m||'',s.n,s.x].concat(AULAS.map(a=>s.a[a.n]?s.a[a.n][1]:''),[s.e,s.d]).join('\t')));
   try{await navigator.clipboard.writeText(lin.join('\n'));toast('Tabela copiada')}catch(er){toast('Não foi possível copiar')}return}
 });
 $('v-estudo').addEventListener('change',e=>{if(e.target.dataset.vid){salvaVideo(+e.target.dataset.vid,e.target.value);return}if(e.target.dataset.lib){liberarGeral(+e.target.dataset.lib,e.target.checked);return}if(e.target.id==='e-treino'){EST.treino=e.target.checked;document.querySelector('.leis').classList.toggle('treino',EST.treino)}});
 $('v-estudo').addEventListener('submit',async e=>{if(e.target.id!=='p-cofre')return;e.preventDefault();const v=$('p-mestre').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(await sha(v)!==CODES.prof){$('p-codes').innerHTML='<p class="mini">Código mestre incorreto.</p>';return}
  const c=await abreCofre(v);if(!c)return;$('p-codes').innerHTML=`<div class="tbl"><table><tbody>${AULAS.map(a=>`<tr><td>${a.prova?a.t:'Aula '+a.n+' · '+a.d}</td><td><b>${c[a.n]}</b></td></tr>`).join('')}</tbody></table></div>`});
+
+
+/* ================= MAIS: mural, desafio, quiz ao vivo, chamada, duelos, equipes, sequência, relatório ================= */
+const MAIS={live:null,cham:null,mural:[],desafio:null,equipes:{},vu:[],q:null,liveResp:{},duelos:[],desRes:[],presentes:[],liveR:[]};
+function maisStop(){MAIS.vu.forEach(f=>{try{f()}catch(e){}});MAIS.vu=[]}
+const rid=()=>Math.random().toString(36).slice(2,10);
+const dBR=s=>{if(!s)return'';const p=String(s).split('-');return p.length===3?p[2]+'/'+p[1]:s};
+const qLib=()=>{const lib=(NUVEM.lib||[]).filter(n=>C[n]&&!AULAS[n-1].prova);const ns=lib.length?lib:abertasN();return ns.flatMap(n=>C[n].quiz.map((q,i)=>n+':'+i))};
+function maisSubs(fb,u){
+ NUVEM.unsubs.push(fb.onSnapshot(fb.doc(NUVEM.db,'config','live'),d=>{const v=d.exists()?d.data():null;const antes=MAIS.live;MAIS.live=v&&v.fase&&v.fase!=='off'?v:null;
+  if(MAIS.live&&MAIS.live.fase==='aberta'&&(!antes||antes.id!==MAIS.live.id)&&!S.prof)toast('Quiz ao vivo: a professora lançou uma pergunta');
+  const h=location.hash;if(h==='#estudo/aovivo'||h==='#estudo/aovivo-prof')renderEstudo(h.split('/')[1]);else if(h==='#inicio'||h===''||h==='#')renderHome()},()=>{}));
+ NUVEM.unsubs.push(fb.onSnapshot(fb.doc(NUVEM.db,'config','chamada'),d=>{MAIS.cham=d.exists()?d.data():null;const h=location.hash;
+  if(h==='#estudo/presenca'||h==='#estudo/chamada-prof')renderEstudo(h.split('/')[1]);else if(h==='#inicio'||h===''||h==='#')renderHome()},()=>{}));
+}
+function maisTurma(d){MAIS.mural=(d&&d.mural)||[];MAIS.desafio=(d&&d.desafio)||null;MAIS.equipes=(d&&d.equipes)||{}}
+
+/* ---------- Início: faixas ---------- */
+function maisHome(){if(!NUVEM.on||!NUVEM.user)return'';let h='';
+ const L=MAIS.live;if(L&&L.fase==='aberta'&&!S.prof)h+=`<button type="button" class="mcard live" data-go="estudo/aovivo"><b>● Quiz ao vivo</b><span>A professora lançou uma pergunta. Toque para responder.</span></button>`;
+ const Ch=MAIS.cham;if(Ch&&Ch.aberta&&!S.prof&&!(S.pres||{})[Ch.id])h+=`<button type="button" class="mcard pres" data-go="estudo/presenca"><b>Chamada aberta</b><span>Registre sua presença com o código mostrado em sala.</span></button>`;
+ const D=MAIS.desafio;if(D&&D.ate>=hoje())h+=`<button type="button" class="mcard des" data-go="estudo/desafio"><b>🏆 Desafio da semana</b><span>${esc(D.tit||'5 questões')} · até ${dBR(D.ate)}${(S.desf||{})[D.id]?' · você já respondeu':''}</span></button>`;
+ const M=MAIS.mural.slice(0,2);if(M.length)h+=`<section class="mural"><header><b>Mural da professora</b>${MAIS.mural.length>2?'<button type="button" class="lnk" data-go="estudo/mural">Ver todos</button>':''}</header>${M.map(m=>`<article><small>${new Date(m.ts).toLocaleDateString('pt-BR')}</small><p>${esc(m.txt)}</p></article>`).join('')}</section>`;
+ const ds=diasSeguidos();h+=`<div class="streak"><span class="fogo">🔥</span><div><b>${ds} dia${ds===1?'':'s'} seguido${ds===1?'':'s'} de estudo</b><small>${ds?'Abra a trilha amanhã para manter a sequência.':'Estude hoje para começar uma sequência.'}</small></div><button type="button" class="lnk" id="m-ics">Lembrete diário</button></div>`;
+ return h}
+function lembreteIcs(){const d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,'0');const dt=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Trilha CDC//PT','BEGIN:VEVENT','UID:trilha-cdc-'+rid()+'@trilha','DTSTAMP:'+dt+'T000000Z','DTSTART:'+dt+'T200000','DURATION:PT15M','RRULE:FREQ=DAILY','SUMMARY:Trilha CDC: manter a sequência de estudo','DESCRIPTION:Abra a Trilha CDC e faça ao menos uma atividade. '+location.origin+location.pathname,'URL:'+location.origin+location.pathname,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Trilha CDC','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ baixa('lembrete-trilha-cdc.ics',ics,'text/calendar');toast('Abra o arquivo para adicionar o lembrete à agenda')}
+function baixa(nome,txt,tipo){const b=new Blob([txt],{type:tipo+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function csv(lin){return '﻿'+lin.map(r=>r.map(c=>{c=String(c??'');return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')).join('\r\n')}
+
+/* ---------- Mini questionário (desafio e duelo) ---------- */
+function mqStart(ks,modo,fim){MAIS.q={l:ks.map(qPorChave),i:0,ok:0,t0:Date.now(),modo,fim};mqShow()}
+function mqShow(){const E=MAIS.q,q=E.l[E.i];
+ $('v-estudo').innerHTML=`<div class="ehead"><button type="button" class="back" id="m-qsair" aria-label="Sair">←</button><div><small>${E.modo}</small><h2>Questão ${E.i+1} de ${E.l.length}</h2></div></div>
+ <div class="epane"><div class="q-top"><span class="tag">${q.f} · aula ${q.au}</span></div><div class="meter"><i style="width:${E.i/E.l.length*100}%"></i></div><p class="q">${q.q}</p>
+ ${q.ce!==undefined?`<div class="ce"><button type="button" class="opt mo" data-v="1">Certo</button><button type="button" class="opt mo" data-v="0">Errado</button></div>`:`<div class="opts">${q.o.map((o,i)=>`<button type="button" class="opt mo" data-v="${i}"><b>${'ABCDE'[i]}</b><span>${o}</span></button>`).join('')}</div>`}<div id="m-fb"></div></div>`;window.scrollTo(0,0)}
+function certa(q,v){return q.ce!==undefined?(v===1)===q.ce:v===q.c}
+function mqAns(btn){const E=MAIS.q,q=E.l[E.i],v=+btn.dataset.v,right=certa(q,v);if(right)E.ok++;regQ(q,right);
+ document.querySelectorAll('#v-estudo .mo').forEach(b=>{b.disabled=true;const bv=+b.dataset.v;if(certa(q,bv))b.classList.add('right');else if(b===btn)b.classList.add('wrong')});
+ $('m-fb').innerHTML=`<div class="fb ${right?'ok':'no'}"><strong>${right?'Correto.':'Incorreto. Veja a fundamentação.'}</strong>${q.x}</div><button type="button" class="done-btn" id="m-qnext">${E.i+1<E.l.length?'Próxima':'Concluir'}</button>`;$('m-qnext').scrollIntoView({behavior:'smooth',block:'nearest'})}
+async function mqNext(){const E=MAIS.q;E.i++;if(E.i<E.l.length)return mqShow();const t=Math.round((Date.now()-E.t0)/1000);MAIS.q=null;await E.fim(E.ok,E.l.length,t)}
+const tempo=t=>t>=60?Math.floor(t/60)+' min '+(t%60)+' s':t+' s';
+
+/* ---------- Telas ---------- */
+function renderMais(sub,V,head){const fb=NUVEM.fb,db=NUVEM.db,u=NUVEM.user;
+ if(!NUVEM.on||!u){V.innerHTML=head('Indisponível','Requer conta')+'<div class="epane"><p>Entre com sua conta para usar esta função.</p></div>';return true}
+ maisStop();
+ if(sub==='mural'){V.innerHTML=head('Mural','Avisos da professora')+`<div class="epane">${MAIS.mural.length?MAIS.mural.map(m=>`<article class="aviso"><small>${new Date(m.ts).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small><p>${esc(m.txt)}</p></article>`).join(''):'<p class="mini">Nenhum aviso publicado.</p>'}</div>`;return true}
+
+ if(sub==='desafio'){const D=MAIS.desafio;
+  if(!D){V.innerHTML=head('Desafio da semana','Questões publicadas pela professora')+'<div class="epane"><p class="mini">Nenhum desafio publicado no momento.</p></div>';return true}
+  const aberto=D.ate>=hoje(),feito=(S.desf||{})[D.id];
+  V.innerHTML=head('Desafio da semana',esc(D.tit||'Desafio'))+`<div class="epane"><p>${D.ks.length} questões das aulas liberadas. Vale a maior nota; em caso de empate, o menor tempo. Cada estudante responde uma única vez.</p>
+   <p class="mini">${aberto?'Prazo: até '+dBR(D.ate)+', às 23h59.':'Encerrado em '+dBR(D.ate)+'.'} Quem terminar em 1º lugar ganha o selo do desafio no perfil.</p>
+   ${aberto&&!feito&&!S.prof?'<button type="button" class="done-btn" id="m-desgo">Começar o desafio</button>':''}
+   ${feito?`<p><b>Seu resultado:</b> ${feito.ac}/${feito.tot} em ${tempo(feito.t)}.</p>`:''}
+   <h3 class="esec">Classificação</h3><div id="m-desrk"><p class="mini">Carregando…</p></div></div>`;
+  MAIS.vu.push(fb.onSnapshot(fb.collection(db,'desafio',D.id,'r'),q=>{const r=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ac-a.ac||a.t-b.t);MAIS.desRes=r;
+   const el=$('m-desrk');if(!el)return;if(!r.length){el.innerHTML='<p class="mini">Ninguém respondeu ainda.</p>';return}
+   const top=r[0];el.innerHTML=`<ol class="mrank">${r.slice(0,30).map((x,i)=>`<li class="${x.id===u.uid?'eu':''}"><span>${i+1}º</span><b>${esc(x.n)}</b><small>${x.ac}/${x.tot} · ${tempo(x.t)}</small></li>`).join('')}</ol>`;
+   if(!aberto&&top.id===u.uid){S.selos=S.selos||{};if(!S.selos[D.id]){S.selos[D.id]=D.tit||'Desafio';save();confeteRapido();toast('Você venceu o desafio: selo conquistado')}}},()=>{const el=$('m-desrk');if(el)el.innerHTML='<p class="mini">Não foi possível carregar.</p>'}));
+  return true}
+
+ if(sub==='duelos'){const sel=MAIS.dsel;
+  V.innerHTML=head('Duelos','Desafie um colega')+`<div class="epane"><p class="mini">Os dois respondem as mesmas 5 questões das aulas liberadas. Vence quem acertar mais; empate é decidido pelo tempo.</p>
+   ${S.prof?'':`<h3 class="esec">Novo duelo</h3><div class="rowf"><select id="m-dop" aria-label="Escolha o colega"><option value="">Escolha um colega</option>${(NUVEM.rank||[]).filter(r=>r.id!==u.uid).map(r=>`<option value="${r.id}"${sel===r.id?' selected':''}>${esc(r.n)}</option>`).join('')}</select><button type="button" class="done-btn" id="m-dnovo">Desafiar</button></div>`}
+   <h3 class="esec">Seus duelos</h3><div id="m-dlist"><p class="mini">Carregando…</p></div></div>`;
+  const pinta=()=>{const el=$('m-dlist');if(!el)return;const l=MAIS.duelos.slice().sort((a,b)=>(b.ts||0)-(a.ts||0));if(!l.length){el.innerHTML='<p class="mini">Nenhum duelo ainda.</p>';return}
+   el.innerHTML=l.slice(0,30).map(d=>{const souA=d.a===u.uid,eu=souA?d.ra:d.rb,ele=souA?d.rb:d.ra,nome=souA?d.bn:d.an;let st,btn='';
+    if(!eu){st='Sua vez de responder';btn=`<button type="button" class="done-btn mini-btn" data-duelo="${d.id}">Responder</button>`}
+    else if(!ele)st=`Você: ${eu.ac}/5 · aguardando ${esc(nome)}`;
+    else{const ganhei=eu.ac>ele.ac||(eu.ac===ele.ac&&eu.t<ele.t),emp=eu.ac===ele.ac&&eu.t===ele.t;st=`${emp?'Empate':ganhei?'Vitória':'Derrota'} · você ${eu.ac}/5 (${tempo(eu.t)}) × ${ele.ac}/5 (${tempo(ele.t)})`}
+    return `<div class="duelo${eu&&ele?(eu.ac>ele.ac||(eu.ac===ele.ac&&eu.t<ele.t)?' win':' lose'):''}"><div><b>${souA?'Você desafiou':'Desafio de'} ${esc(nome)}</b><small>${st}</small></div>${btn}</div>`}).join('')};
+  const junta={a:[],b:[]};const atual=()=>{MAIS.duelos=junta.a.concat(junta.b);pinta()};
+  MAIS.vu.push(fb.onSnapshot(fb.query(fb.collection(db,'duelos'),fb.where('a','==',u.uid)),q=>{junta.a=q.docs.map(d=>({id:d.id,...d.data()}));atual()},()=>{}));
+  MAIS.vu.push(fb.onSnapshot(fb.query(fb.collection(db,'duelos'),fb.where('b','==',u.uid)),q=>{junta.b=q.docs.map(d=>({id:d.id,...d.data()}));atual()},()=>{}));
+  return true}
+
+ if(sub==='aovivo'){const L=MAIS.live;
+  if(!L){V.innerHTML=head('Quiz ao vivo','Em sala')+'<div class="epane"><p class="mini">Nenhuma pergunta no ar. Quando a professora lançar uma pergunta, ela aparece aqui.</p></div>';return true}
+  const q=qPorChave(L.k),minha=MAIS.liveResp[L.id];
+  const op=q.ce!==undefined?[['1','Certo'],['0','Errado']]:q.o.map((o,i)=>[String(i),'<b>'+'ABCDE'[i]+'</b><span>'+o+'</span>']);
+  let corpo=`<p class="q">${q.q}</p><div class="${q.ce!==undefined?'ce':'opts'}">${op.map(([v,t])=>{let c='';if(L.fase==='resultado'){if(certa(q,+v))c=' right';else if(minha===+v)c=' wrong'}else if(minha===+v)c=' sel';return `<button type="button" class="opt lo${c}" data-v="${v}"${minha!==undefined||L.fase!=='aberta'?' disabled':''}>${t}</button>`}).join('')}</div>`;
+  if(L.fase==='aberta')corpo+=minha!==undefined?'<p class="mini">Resposta enviada. Aguarde a professora mostrar o resultado.</p>':'';
+  else{const ok=minha!==undefined&&certa(q,minha);corpo+=`<div class="fb ${ok?'ok':'no'}"><strong>${minha===undefined?'Você não respondeu.':ok?'Correto.':'Incorreto.'}</strong>${q.x}</div>`}
+  V.innerHTML=head('Quiz ao vivo',L.fase==='aberta'?'Responda agora':'Resultado')+`<div class="epane"><div class="q-top"><span class="tag">${q.f} · aula ${q.au}</span></div>${corpo}</div>`;return true}
+
+ if(sub==='presenca'){const Ch=MAIS.cham,ja=Ch&&(S.pres||{})[Ch.id];
+  V.innerHTML=head('Presença','Chamada da aula')+`<div class="epane">${!Ch||!Ch.aberta?'<p class="mini">Nenhuma chamada aberta agora.</p>':ja?`<p><b>Presença registrada</b> na aula de ${esc(Ch.dia||'')}.</p>`:`<p>Digite o código de 4 dígitos que a professora está mostrando em sala.</p><form class="rowf" id="m-presf"><input id="m-prescod" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"><button type="submit" class="done-btn">Registrar</button></form><p class="mini" id="m-presmsg"></p>`}
+   <p class="mini">Presenças registradas por você: ${Object.keys(S.pres||{}).length}.</p></div>`;return true}
+
+ /* ---- telas da professora ---- */
+ if(!S.prof)return false;
+ if(sub==='aovivo-prof'){const L=MAIS.live;
+  if(!L){const au=MAIS.lvAu||abertasN()[0];
+   V.innerHTML=head('Quiz ao vivo','Escolha a pergunta')+`<div class="epane"><p class="mini">Escolha a aula e toque em uma questão para lançá-la. Projete esta tela no datashow; os alunos respondem pelo celular.</p>
+    <div class="chipsel" style="padding:4px 0">${AULAS.filter(a=>!a.prova&&C[a.n]).map(a=>`<button type="button" class="ch${au===a.n?' on':''}" data-lvau="${a.n}">Aula ${a.n}</button>`).join('')}</div>
+    ${au&&C[au]?C[au].quiz.map((q,i)=>`<button type="button" class="lvq" data-lvk="${au}:${i}"><small>${q.f}</small>${q.q}</button>`).join(''):''}</div>`;return true}
+  const q=qPorChave(L.k);const op=q.ce!==undefined?[[1,'Certo'],[0,'Errado']]:q.o.map((o,i)=>[i,o]);
+  V.innerHTML=`<div class="telao"><div class="tl-top"><span>Quiz ao vivo · aula ${q.au}</span><span id="m-lvn">0 respostas</span><button type="button" class="ghost" id="m-lvfull">Tela cheia</button></div>
+   <p class="tl-q">${q.q}</p><div class="tl-ops">${op.map(([v,t])=>`<div class="tl-op${L.fase==='resultado'&&certa(q,v)?' ok':''}" data-lvo="${v}"><span class="tl-l">${q.ce!==undefined?'':'ABCDE'[v]}</span><span class="tl-t">${t}</span><span class="tl-bar"><i></i></span><b class="tl-p"></b></div>`).join('')}</div>
+   ${L.fase==='resultado'?`<div class="tl-x">${q.x}</div>`:''}
+   <div class="tl-btns">${L.fase==='aberta'?'<button type="button" class="done-btn" id="m-lvres">Mostrar resultado</button>':'<button type="button" class="done-btn" id="m-lvprox">Próxima pergunta</button>'}<button type="button" class="ghost" id="m-lvfim">Encerrar quiz</button></div></div>`;
+  MAIS.vu.push(fb.onSnapshot(fb.collection(db,'live',L.id,'r'),s=>{const cont={};let n=0;s.docs.forEach(d=>{const o=d.data().o;cont[o]=(cont[o]||0)+1;n++});const el=$('m-lvn');if(el)el.textContent=n+' resposta'+(n===1?'':'s');
+   document.querySelectorAll('.tl-op').forEach(x=>{const c=cont[x.dataset.lvo]||0,p=n?Math.round(c/n*100):0;x.querySelector('i').style.width=(L.fase==='resultado'?p:0)+'%';x.querySelector('.tl-p').textContent=L.fase==='resultado'?p+'%':''})},()=>{}));
+  return true}
+
+ if(sub==='chamada-prof'){const Ch=MAIS.cham;
+  V.innerHTML=head('Chamada','Presença pelo app')+`<div class="epane">${Ch&&Ch.aberta?`<p class="mini">Mostre o código no datashow. Os alunos digitam em Estudo > Presença ou na faixa da tela inicial.</p><div class="bigcode" id="m-chcod">····</div>
+   <div class="rowf"><button type="button" class="done-btn" id="m-chfim">Encerrar chamada</button><button type="button" class="ghost" id="m-chcsv">Baixar lista</button></div>`:`<p>Abre a chamada desta aula com um código de 4 dígitos. Só registra presença quem digitar o código enquanto a chamada estiver aberta.</p><button type="button" class="done-btn" id="m-chabre">Abrir chamada de hoje</button>${Ch&&Ch.id?'<button type="button" class="ghost" id="m-chcsv">Baixar lista da última chamada</button>':''}`}
+   <h3 class="esec">Presentes <span id="m-chn"></span></h3><div id="m-chlist"><p class="mini">${Ch&&Ch.id?'Carregando…':'Nenhuma chamada feita ainda.'}</p></div></div>`;
+  if(Ch&&Ch.id){if(Ch.aberta)fb.getDoc(fb.doc(db,'chamadaCod',Ch.id)).then(d=>{const el=$('m-chcod');if(el&&d.exists())el.textContent=d.data().cod}).catch(()=>{});
+   MAIS.vu.push(fb.onSnapshot(fb.collection(db,'presenca',Ch.id,'p'),s=>{MAIS.presentes=s.docs.map(d=>d.data()).sort((a,b)=>(a.n||'').localeCompare(b.n||''));const n=$('m-chn');if(n)n.textContent='('+MAIS.presentes.length+')';
+    const el=$('m-chlist');if(el)el.innerHTML=MAIS.presentes.length?'<ol class="mrank">'+MAIS.presentes.map((p,i)=>`<li><span>${i+1}</span><b>${esc(p.n)}</b><small>${esc(p.m||'')} · ${new Date(p.ts).toLocaleTimeString('pt-BR',{timeStyle:'short'})}</small></li>`).join('')+'</ol>':'<p class="mini">Ninguém registrou presença ainda.</p>'},()=>{}))}
+  return true}
+ return false}
+
+/* ---------- Painel: seções novas ---------- */
+function maisPainel(al){if(!NUVEM.on)return'';
+ const ultima=[...(NUVEM.lib||[])].filter(n=>!AULAS[n-1].prova).sort((a,b)=>b-a)[0];
+ const atras=ultima?al.filter(s=>!s.a[ultima]):[];const sumidos=al.filter(s=>s.d&&(Date.now()-new Date(s.d+'T12:00:00'))>7*864e5);
+ const eqs=[...new Set(Object.values(MAIS.equipes).filter(Boolean))].sort();
+ const D=MAIS.desafio;
+ return `<h3 class="esec">Atenção</h3>${!al.length?'<p class="mini">Sem alunos cadastrados.</p>':`<p class="mini">${ultima?`<b>${atras.length}</b> aluno(s) ainda não abriram a aula ${ultima}, a última liberada.`:'Nenhuma aula liberada para a turma ainda.'} <b>${sumidos.length}</b> não acessam há mais de 7 dias.</p>
+  ${atras.length?`<div class="alerta"><b>Sem a aula ${ultima}:</b> ${atras.map(s=>esc(s.n||s.m)).join(', ')}</div>`:''}${sumidos.length?`<div class="alerta"><b>Sem acesso há 7 dias:</b> ${sumidos.map(s=>esc(s.n||s.m)+' ('+dBR(s.d)+')').join(', ')}</div>`:''}`}
+  <button type="button" class="done-btn" id="m-rel">Baixar relatório da turma (Excel)</button>
+  <h3 class="esec">Mural de avisos</h3><textarea class="codebox" id="m-mtxt" maxlength="500" placeholder="Escreva um aviso para a turma"></textarea><button type="button" class="done-btn" id="m-mpub">Publicar aviso</button>
+  ${MAIS.mural.map(m=>`<div class="aviso"><small>${new Date(m.ts).toLocaleDateString('pt-BR')}</small><p>${esc(m.txt)}</p><button type="button" class="lnk" data-mdel="${m.id}">Remover</button></div>`).join('')}
+  <h3 class="esec">Em sala</h3><div class="rowf"><button type="button" class="done-btn" data-go="estudo/aovivo-prof">Quiz ao vivo</button><button type="button" class="done-btn" data-go="estudo/chamada-prof">Chamada</button></div>
+  <h3 class="esec">Desafio da semana</h3>${D?`<p class="mini"><b>${esc(D.tit)}</b> · ${D.ks.length} questões · ${D.ate>=hoje()?'aberto até '+dBR(D.ate):'encerrado em '+dBR(D.ate)}. <button type="button" class="lnk" data-go="estudo/desafio">Ver classificação</button>${D.ate>=hoje()?' · <button type="button" class="lnk" id="m-dfim">Encerrar agora</button>':''}</p>`:''}
+  <p class="mini">Sorteia 5 questões das aulas escolhidas. ${D&&D.ate>=hoje()?'Publicar outro substitui o atual.':''}</p>
+  <div class="chipsel" style="padding:4px 0" id="m-dau">${AULAS.filter(a=>!a.prova&&C[a.n]).map(a=>`<button type="button" class="ch${(NUVEM.lib||[]).includes(a.n)?' on':''}" data-dau="${a.n}">Aula ${a.n}</button>`).join('')}</div>
+  <div class="rowf"><input id="m-dtit" placeholder="Título (ex.: Desafio 1: princípios)" maxlength="60"><input id="m-date" type="date" value="${(()=>{const d=new Date();d.setDate(d.getDate()+(7-d.getDay())%7||7);return d.toISOString().slice(0,10)})()}" style="flex:0 0 150px"></div>
+  <button type="button" class="done-btn" id="m-dpub">Publicar desafio</button>
+  <h3 class="esec">Equipes</h3><p class="mini">Digite o nome da equipe ao lado de cada aluno e toque fora do campo. A aba Jogo mostra o ranking das equipes (soma dos pontos dos integrantes).</p>
+  <datalist id="m-eqs">${eqs.map(e=>`<option value="${esc(e)}">`).join('')}</datalist>
+  <div class="libs">${al.map(s=>`<label class="libsw vid"><span>${esc(s.n||s.m)}</span><input list="m-eqs" data-eq="${s.uid}" value="${esc(MAIS.equipes[s.uid]||'')}" placeholder="Equipe" maxlength="30"></label>`).join('')||'<p class="mini">Sem alunos cadastrados.</p>'}</div>`}
+
+async function cfgSet(campo,valor,msg){const fb=NUVEM.fb;try{await fb.setDoc(fb.doc(NUVEM.db,'config','turma'),{[campo]:valor},{mergeFields:[campo]});if(msg)toast(msg);return true}catch(e){console.error(e);toast('Não foi possível salvar ('+((e&&e.code)||'erro')+')');return false}}
+function relatorio(){const T=NUVEM.turma||{};const al=Object.entries(T).map(([uid,s])=>({uid,...s})).sort((a,b)=>(a.n||'').localeCompare(b.n||''));
+ const cab=['Nome','Usuário','E-mail','Equipe','Pontos','Presenças','Último acesso'].concat(AULAS.map(a=>a.prova?'N'+(a.n/5)+' (%)':'Aula '+a.n+' (%)'),['Questões respondidas','Acertos (%)','Erros pendentes']);
+ const lin=al.map(s=>{let r=0,w=0;Object.values(s.q||{}).forEach(v=>{r+=v[0];w+=v[1]});return [s.n,s.m,s.email,MAIS.equipes[s.uid]||'',s.x,s.pres||0,dBR(s.d)].concat(AULAS.map(a=>s.a[a.n]?s.a[a.n][1]:''),[r+w,r+w?Math.round(r/(r+w)*100):'',s.e])});
+ baixa('relatorio-turma-cdc-'+hoje()+'.csv',csv([cab].concat(lin)),'text/csv');toast('Relatório baixado. Abra no Excel ou no Google Planilhas.')}
+function rankEquipes(){const eq={};(NUVEM.rank||[]).forEach(r=>{const e=MAIS.equipes[r.id];if(!e)return;const o=eq[e]=eq[e]||{n:e,x:0,m:0};o.x+=r.x||0;o.m++});return Object.values(eq).sort((a,b)=>b.x-a.x)}
+function equipesHtml(){if(!NUVEM.on)return'';const l=rankEquipes();if(!l.length)return'';const minha=MAIS.equipes[NUVEM.user&&NUVEM.user.uid];
+ return `<div class="rank eqrank"><h3>Ranking das equipes</h3><ol class="mrank">${l.map((e,i)=>`<li class="${e.n===minha?'eu':''}"><span>${i+1}º</span><b>${esc(e.n)}</b><small>${e.x} pts · ${e.m} integrante${e.m===1?'':'s'}</small></li>`).join('')}</ol></div>`}
+function confeteRapido(){try{const d=document.createElement('div');d.innerHTML=confete();const c=d.firstElementChild;if(c){Object.assign(c.style,{position:'fixed',inset:'0',zIndex:99,pointerEvents:'none'});document.body.appendChild(c);setTimeout(()=>c.remove(),3000)}}catch(e){}}
+
+/* ---------- Ações ---------- */
+document.addEventListener('click',async e=>{const t=e.target;if(!(t instanceof Element))return;const fb=NUVEM.fb,db=NUVEM.db,u=NUVEM.user;
+ if(t.closest('#m-ics'))return lembreteIcs();
+ const mo=t.closest('.mo');if(mo&&!mo.disabled&&MAIS.q)return mqAns(mo);
+ const b=t.closest('button');if(!b)return;
+ if(b.id==='m-qnext')return mqNext();
+ if(b.id==='m-qsair'){MAIS.q=null;return route()}
+ if(!NUVEM.on||!u)return;
+ if(b.id==='m-desgo'){const D=MAIS.desafio;if(!D)return;return mqStart(D.ks,'Desafio da semana',async(ac,tot,tm)=>{S.desf=S.desf||{};S.desf[D.id]={ac,tot,t:tm};save();
+   try{await fb.setDoc(fb.doc(db,'desafio',D.id,'r',u.uid),{n:nomeCurto(S.nome||'Aluno'),ac,tot,t:tm})}catch(er){console.error(er);toast('Não foi possível enviar o resultado ('+(er.code||'erro')+')')}
+   go('estudo/desafio');setTimeout(()=>renderEstudo('desafio'),60)})}
+ if(b.id==='m-dnovo'){const op=$('m-dop').value;if(!op){toast('Escolha um colega');return}const r=(NUVEM.rank||[]).find(x=>x.id===op);const ks=shuffle(qLib()).slice(0,5);if(ks.length<5){toast('Ainda não há questões suficientes nas aulas liberadas');return}
+  const ref=fb.doc(fb.collection(db,'duelos'));const d={a:u.uid,an:nomeCurto(S.nome||'Aluno'),b:op,bn:r?r.n:'Colega',ks,ra:null,rb:null,ts:Date.now()};
+  try{await fb.setDoc(ref,d)}catch(er){console.error(er);toast('Não foi possível criar o duelo ('+(er.code||'erro')+')');return}
+  return jogaDuelo({id:ref.id,...d})}
+ const dd=t.closest('[data-duelo]');if(dd){const d=MAIS.duelos.find(x=>x.id===dd.dataset.duelo);if(d)return jogaDuelo(d)}
+ const lo=t.closest('.lo');if(lo&&!lo.disabled&&MAIS.live&&MAIS.live.fase==='aberta'){const L=MAIS.live,v=+lo.dataset.v;MAIS.liveResp[L.id]=v;renderEstudo('aovivo');
+  try{await fb.setDoc(fb.doc(db,'live',L.id,'r',u.uid),{o:v})}catch(er){delete MAIS.liveResp[L.id];toast('Resposta não enviada ('+(er.code||'erro')+')');renderEstudo('aovivo')}
+  const q=qPorChave(L.k);regQ(q,certa(q,v));return}
+ /* professora */
+ if(!S.prof)return;
+ const la=t.closest('[data-lvau]');if(la){MAIS.lvAu=+la.dataset.lvau;return renderEstudo('aovivo-prof')}
+ const lk=t.closest('[data-lvk]');if(lk){try{await fb.setDoc(fb.doc(db,'config','live'),{id:rid(),k:lk.dataset.lvk,fase:'aberta',ts:Date.now()})}catch(er){toast('Não foi possível lançar ('+(er.code||'erro')+')')}return}
+ if(b.id==='m-lvres'){try{await fb.setDoc(fb.doc(db,'config','live'),{...MAIS.live,fase:'resultado'})}catch(er){toast('Erro ('+(er.code||'erro')+')')}return}
+ if(b.id==='m-lvprox'){try{await fb.setDoc(fb.doc(db,'config','live'),{fase:'off'})}catch(er){}return}
+ if(b.id==='m-lvfim'){try{await fb.setDoc(fb.doc(db,'config','live'),{fase:'off'})}catch(er){}MAIS.lvAu=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});return go('estudo/prof')}
+ if(b.id==='m-lvfull'){const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});else if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});return}
+ if(b.id==='m-chabre'){const cod=String(Math.floor(1000+Math.random()*9000)),id=hoje()+'-'+rid().slice(0,4);const d=new Date();
+  try{await fb.setDoc(fb.doc(db,'chamadaCod',id),{cod});await fb.setDoc(fb.doc(db,'config','chamada'),{id,aberta:true,dia:d.toLocaleDateString('pt-BR')})}catch(er){toast('Não foi possível abrir ('+(er.code||'erro')+')')}return}
+ if(b.id==='m-chfim'){try{await fb.setDoc(fb.doc(db,'config','chamada'),{...MAIS.cham,aberta:false})}catch(er){toast('Erro ('+(er.code||'erro')+')')}return}
+ if(b.id==='m-chcsv'){const Ch=MAIS.cham;let l=MAIS.presentes;if(!l.length&&Ch&&Ch.id){try{const s=await fb.getDocs(fb.collection(db,'presenca',Ch.id,'p'));l=s.docs.map(d=>d.data())}catch(er){}}
+  baixa('chamada-'+(Ch?Ch.id.slice(0,10):hoje())+'.csv',csv([['Nome','Usuário','Horário']].concat(l.map(p=>[p.n,p.m,new Date(p.ts).toLocaleString('pt-BR')]))),'text/csv');return}
+ if(b.id==='m-rel')return relatorio();
+ if(b.id==='m-mpub'){const tx=$('m-mtxt').value.trim();if(!tx)return toast('Escreva o aviso');if(await cfgSet('mural',[{id:rid(),txt:tx.slice(0,500),ts:Date.now()}].concat(MAIS.mural).slice(0,10),'Aviso publicado'))$('m-mtxt').value='';return}
+ const md=t.closest('[data-mdel]');if(md)return cfgSet('mural',MAIS.mural.filter(m=>m.id!==md.dataset.mdel),'Aviso removido');
+ const da=t.closest('[data-dau]');if(da){da.classList.toggle('on');return}
+ if(b.id==='m-dpub'){const aus=[...document.querySelectorAll('#m-dau .ch.on')].map(x=>+x.dataset.dau);if(!aus.length)return toast('Escolha ao menos uma aula');
+  const ks=shuffle(aus.flatMap(n=>C[n].quiz.map((q,i)=>n+':'+i))).slice(0,5);const ate=$('m-date').value||hoje();const tit=$('m-dtit').value.trim()||('Desafio de '+new Date().toLocaleDateString('pt-BR'));
+  return cfgSet('desafio',{id:rid(),tit:tit.slice(0,60),ks,ate,ts:Date.now()},'Desafio publicado para a turma')}
+ if(b.id==='m-dfim'){const D=MAIS.desafio;const d=new Date();d.setDate(d.getDate()-1);return cfgSet('desafio',{...D,ate:d.toISOString().slice(0,10)},'Desafio encerrado')}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.eq!==undefined&&S.prof){const eq={...MAIS.equipes};const v=t.value.trim().slice(0,30);if(v)eq[t.dataset.eq]=v;else delete eq[t.dataset.eq];cfgSet('equipes',eq,v?'Equipe salva':'Aluno retirado da equipe')}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='m-presf')return;e.preventDefault();const fb=NUVEM.fb,u=NUVEM.user,Ch=MAIS.cham;const cod=$('m-prescod').value.replace(/\D/g,'');if(!Ch||!u)return;
+ if(cod.length!==4){$('m-presmsg').textContent='O código tem 4 dígitos.';return}
+ try{await fb.setDoc(fb.doc(NUVEM.db,'presenca',Ch.id,'p',u.uid),{n:S.nome||'',m:S.mat||'',cod,ts:Date.now()});S.pres=S.pres||{};S.pres[Ch.id]=1;save();toast('Presença registrada');renderEstudo('presenca')}
+ catch(er){$('m-presmsg').textContent=er&&er.code==='permission-denied'?'Código incorreto ou chamada encerrada. Confira o código no datashow.':'Não foi possível registrar agora. Verifique a conexão.'}});
+function jogaDuelo(d){const u=NUVEM.user,fb=NUVEM.fb;const souA=d.a===u.uid;
+ mqStart(d.ks,'Duelo com '+(souA?d.bn:d.an),async(ac,tot,tm)=>{try{await fb.updateDoc(fb.doc(NUVEM.db,'duelos',d.id),{[souA?'ra':'rb']:{ac,t:tm}})}catch(er){console.error(er);toast('Não foi possível enviar ('+(er.code||'erro')+')')}
+  toast('Você fez '+ac+'/'+tot);go('estudo/duelos');setTimeout(()=>renderEstudo('duelos'),60)})}
 
 /* ================= NUVEM (Firebase) ================= */
 const NUVEM={on:false,ready:false,user:null,fb:null,db:null,auth:null,lib:[],rank:[],turma:{},unsubs:[],t:0,cfg:null};
@@ -1905,13 +2127,14 @@ async function entrou(u){const fb=NUVEM.fb;NUVEM.unsubs.forEach(f=>f());NUVEM.un
  if(S.prof){S.mat=MAT_PROF;if(!S.nome)S.nome='Milena Baldasse';
   if(!u.emailVerified){try{await NUVEM.fb.sendEmailVerification(u)}catch(e){}toast('Professora reconhecida. Confirme o e-mail pelo link enviado para liberar a turma no painel.')}else toast('Modo professora ativado')}
  NUVEM.ready=true;save();aplicaTema();
- NUVEM.unsubs.push(fb.onSnapshot(fb.doc(NUVEM.db,'config','turma'),d=>{NUVEM.lib=(d.exists()&&d.data().liberadas)||[];NUVEM.videos=(d.exists()&&d.data().videos)||{};reRender()},()=>{}));
+ NUVEM.unsubs.push(fb.onSnapshot(fb.doc(NUVEM.db,'config','turma'),d=>{NUVEM.lib=(d.exists()&&d.data().liberadas)||[];NUVEM.videos=(d.exists()&&d.data().videos)||{};maisTurma(d.exists()?d.data():null);reRender()},()=>{}));
+ maisSubs(fb,u);
  NUVEM.unsubs.push(fb.onSnapshot(fb.query(fb.collection(NUVEM.db,'ranking'),fb.orderBy('x','desc'),fb.limit(200)),q=>{NUVEM.rank=q.docs.map(d=>({id:d.id,...d.data()}));if(location.hash==='#jogo'&&!G)renderJogo()},()=>{}));
  if(S.prof)NUVEM.unsubs.push(fb.onSnapshot(fb.collection(NUVEM.db,'alunos'),q=>{const T={};q.docs.forEach(d=>{const v=d.data(),s=v.s||{};if(d.id===u.uid)return;const a={};AULAS.forEach(x=>{const z=(s.a||{})[x.n];if(z&&(z.lido||z.best))a[x.n]=[z.lido?1:0,Math.round((z.best||0)*100)]});
-   T[d.id]={n:v.nome||s.nome||'',m:v.usuario||s.mat||'',x:v.xp||0,a,e:Object.keys(s.err||{}).length,d:v.dia||'',q:s.qs||{},email:v.email||''}});NUVEM.turma=T;if(location.hash==='#estudo/prof')renderEstudo('prof')},()=>{}));
+   T[d.id]={uid:d.id,pres:Object.keys(s.pres||{}).length,n:v.nome||s.nome||'',m:v.usuario||s.mat||'',x:v.xp||0,a,e:Object.keys(s.err||{}).length,d:v.dia||'',q:s.qs||{},email:v.email||''}});NUVEM.turma=T;if(location.hash==='#estudo/prof')renderEstudo('prof')},()=>{}));
  if(!S.nome)askName();else if(S.av===undefined)askAvatar();
  route()}
-let reRenderT=0;function reRender(){clearTimeout(reRenderT);reRenderT=setTimeout(()=>{if(!G&&!qz?.fim&&!EST.eq&&!EST.caso)route()},50)}
+let reRenderT=0;function reRender(){clearTimeout(reRenderT);reRenderT=setTimeout(()=>{if(!G&&!qz?.fim&&!EST.eq&&!EST.caso&&!MAIS.q&&!/aovivo-prof|chamada-prof/.test(location.hash))route()},50)}
 function nuvemPush(){if(!nuvemPronta())return;clearTimeout(NUVEM.t);NUVEM.t=setTimeout(async()=>{const fb=NUVEM.fb,u=NUVEM.user;if(!u)return;
  const s=Object.assign({},S);delete s.turma;const xp=xpTotal();
  try{await fb.setDoc(fb.doc(NUVEM.db,'alunos',u.uid),{s,nome:S.nome||'',usuario:S.mat||'',email:u.email||'',xp,dia:hoje(),atualizado:fb.serverTimestamp()});
@@ -1978,7 +2201,7 @@ $('h-av').onclick=askAvatar;
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 function show(v){['v-home','v-aula','v-jogo','v-estudo'].forEach(x=>$(x).classList.toggle('on',x===v));document.body.classList.toggle('in-aula',v==='v-aula');
  $('n-trilha').classList.toggle('on',v==='v-home');$('n-jogo').classList.toggle('on',v==='v-jogo');$('n-estudo').classList.toggle('on',v==='v-estudo')}
-function route(){const h=location.hash.slice(1),m=h.match(/^aula-(\d+)$/);
+function route(){maisStop();const h=location.hash.slice(1),m=h.match(/^aula-(\d+)$/);
  const a=m&&AULAS[+m[1]-1];stopG();clearInterval(qTimer);
  if(a&&disponivel(a)){show('v-aula');openAula(a.n)}
  else if(h==='jogo'){show('v-jogo');renderJogo()}

@@ -6,6 +6,8 @@ service cloud.firestore {
       return logado() && request.auth.token.email_verified == true
         && request.auth.token.email.lower() == 'EMAIL_DA_PROFESSORA';
     }
+    function cfg(nome) { return get(/databases/$(database)/documents/config/$(nome)).data; }
+
     // Progresso de cada aluno: só o próprio aluno e a professora leem; só o aluno grava.
     match /alunos/{uid} {
       allow read: if logado() && (request.auth.uid == uid || prof());
@@ -21,10 +23,55 @@ service cloud.firestore {
         && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 10000;
       allow delete: if logado() && (request.auth.uid == uid || prof());
     }
-    // Aulas liberadas para a turma: todos leem; só a professora altera.
+    // Configuração da turma (aulas liberadas, vídeos, mural, desafio, equipes, quiz ao vivo, chamada):
+    // todos leem; só a professora altera.
     match /config/{doc} {
       allow read: if logado();
       allow write: if prof();
+    }
+    // Desafio da semana: cada aluno envia uma única vez o próprio resultado.
+    match /desafio/{did}/r/{uid} {
+      allow read: if logado();
+      allow create: if logado() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['n', 'ac', 'tot', 't'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 40
+        && request.resource.data.ac is int && request.resource.data.ac >= 0 && request.resource.data.ac <= 20
+        && request.resource.data.tot is int && request.resource.data.t is int;
+      allow delete: if prof();
+    }
+    // Quiz ao vivo: o aluno responde uma vez a pergunta que está no ar; só a professora vê as respostas.
+    match /live/{qid}/r/{uid} {
+      allow read: if prof();
+      allow create: if logado() && request.auth.uid == uid
+        && cfg('live').id == qid && cfg('live').fase == 'aberta'
+        && request.resource.data.keys().hasOnly(['o']) && request.resource.data.o is int;
+      allow delete: if prof();
+    }
+    // Chamada: o código fica num documento que só a professora lê.
+    match /chamadaCod/{cid} {
+      allow read, write: if prof();
+    }
+    match /presenca/{cid}/p/{uid} {
+      allow read: if logado() && (request.auth.uid == uid || prof());
+      allow create: if logado() && request.auth.uid == uid
+        && cfg('chamada').id == cid && cfg('chamada').aberta == true
+        && request.resource.data.keys().hasOnly(['n', 'm', 'cod', 'ts'])
+        && request.resource.data.cod == get(/databases/$(database)/documents/chamadaCod/$(cid)).data.cod;
+      allow delete: if prof();
+    }
+    // Duelos: só os dois participantes leem; cada um grava apenas o próprio resultado, uma vez.
+    match /duelos/{id} {
+      allow read: if logado() && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid || prof());
+      allow create: if logado() && request.resource.data.a == request.auth.uid
+        && request.resource.data.keys().hasOnly(['a', 'an', 'b', 'bn', 'ks', 'ra', 'rb', 'ts'])
+        && request.resource.data.ks is list && request.resource.data.ks.size() <= 10
+        && request.resource.data.ra == null && request.resource.data.rb == null;
+      allow update: if logado() && (
+        (request.auth.uid == resource.data.a && resource.data.ra == null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ra']))
+        || (request.auth.uid == resource.data.b && resource.data.rb == null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rb'])));
+      allow delete: if logado() && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid || prof());
     }
   }
 }
