@@ -2108,6 +2108,7 @@ function renderMais(sub,V,head){const fb=NUVEM.fb,db=NUVEM.db,u=NUVEM.user;
    V.innerHTML=head('Quiz ao vivo','Escolha a pergunta')+`<div class="epane"><p class="mini">Projete esta tela no datashow; os alunos respondem pelo celular.</p>
     <h3 class="esec">Simulados de revisão</h3><p class="mini">10 questões estilo concurso por aula, para a revisão ao final. As questões passam uma a uma e o telão mostra o placar no fim.</p>
     <div class="simgrid">${Object.keys(REV).map(n=>`<button type="button" class="lvq" data-lvsim="${n}"><small>Aula ${n} · 10 questões</small>${REV[n].t}</button>`).join('')}</div>
+    <p class="mini" style="margin-top:10px">Prévia só para você, sem lançar para a turma:</p><div class="chipsel" style="padding:4px 0">${Object.keys(REV).map(n=>`<button type="button" class="ch" data-simprev="${n}">Prévia aula ${n}</button>`).join('')}</div>
     <h3 class="esec">Questões avulsas</h3><p class="mini">Escolha a aula e toque em uma questão para lançá-la.</p>
     <div class="chipsel" style="padding:4px 0">${AULAS.filter(a=>!a.prova&&C[a.n]).map(a=>`<button type="button" class="ch${au===a.n?' on':''}" data-lvau="${a.n}">Aula ${a.n}</button>`).join('')}</div>
     ${au&&C[au]?C[au].quiz.map((q,i)=>`<button type="button" class="lvq" data-lvk="${au}:${i}"><small>${q.f}</small>${q.q}</button>`).join(''):''}</div>`;return true}
@@ -2192,6 +2193,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!(t instanceof E
  /* professora */
  if(!S.prof)return;
  const la=t.closest('[data-lvau]');if(la){MAIS.lvAu=+la.dataset.lvau;return renderEstudo('aovivo-prof')}
+ const sp=t.closest('[data-simprev]');if(sp){const n=sp.dataset.simprev;return mqStart(REV[n].q.map((_,i)=>'r'+n+':'+i),'Prévia · simulado aula '+n,()=>{})}
  const si=t.closest('[data-simin]');if(si){MAIS.simIn=+si.dataset.simin;return renderEstudo('aovivo')}
  const ls=t.closest('[data-lvsim]');if(ls){const n=+ls.dataset.lvsim,id=rid();try{await fb.setDoc(fb.doc(db,'config','live'),{id,k:'r'+n+':0',fase:'aberta',ts:Date.now(),sim:n,i:0,seq:[id]})}catch(er){toast('Não foi possível lançar ('+(er.code||'erro')+')')}return}
  const lk=t.closest('[data-lvk]');if(lk){try{await fb.setDoc(fb.doc(db,'config','live'),{id:rid(),k:lk.dataset.lvk,fase:'aberta',ts:Date.now()})}catch(er){toast('Não foi possível lançar ('+(er.code||'erro')+')')}return}
