@@ -1522,7 +1522,7 @@ function badges(){const ab=AULAS.filter(a=>disponivel(a)&&!a.prova),A=n=>S.a[n]|
   ['⚡','Relâmpago','10 acertos num relâmpago',(ar.best||0)>=10],
   ['x3','Combo de mestre','8 acertos seguidos no relâmpago',(ar.combo||0)>=8],
   ['§','Caçador de artigos','8 acertos na Caça ao artigo',(ar.caca||0)>=8],
-  ['3d','Constância','Estude 3 dias seguidos',diasSeguidos()>=3],
+  ['3d','Constância','Estude em 3 semanas diferentes',new Set((S.dias||[]).map(d=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-x.getDay());return x.toDateString()})).size>=3],
   ['B','Naturalista','Encontre 4 bichinhos diferentes',Object.keys(S.bichos||{}).length>=4],
   ['✓','Missão diária','Cumpra todas as missões de um dia',(ar.missoes||0)>=1]
  ]}
